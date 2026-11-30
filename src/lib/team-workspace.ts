@@ -33,7 +33,7 @@ export type CrewCount = { people: number; days: number };
 export const TEAM_CREW_DEFAULT: CrewCount = { people: 6, days: 3 };
 
 export type BusCount = { buses: number; days: number };
-export const TEAM_BUS_DEFAULT: BusCount = { buses: 3, days: 1 };
+export const TEAM_BUS_DEFAULT: BusCount = { buses: 3, days: 3 };
 export function isPerBusPerDayUnit(unit: string) {
   return /\b(bus|bis)\b/i.test(unit) && /\b(hari|day)\b/i.test(unit);
 }

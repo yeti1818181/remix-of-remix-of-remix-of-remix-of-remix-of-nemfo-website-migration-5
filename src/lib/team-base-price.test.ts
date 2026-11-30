@@ -14,7 +14,7 @@ import {
 } from './team-workspace';
 
 describe('basePriceSubtotal', () => {
-  it('charges non-legrest big buses at 4,750,000 each per day for three buses, not per pax', () => {
+  it('charges non-legrest big buses at 4,750,000 each per day for three buses over three days, not per pax', () => {
     expect(basePriceSubtotal(4_750_000, 'per bus per hari', 150)).toBe(14_250_000);
     expect(basePriceSubtotal(4_750_000, 'per bus per hari', 200, undefined, { buses: 3, days: 2 })).toBe(28_500_000);
     expect(basePriceSubtotal(4_750_000, 'per bus per hari', 150, undefined, { buses: 3, days: 3 })).toBe(42_750_000);

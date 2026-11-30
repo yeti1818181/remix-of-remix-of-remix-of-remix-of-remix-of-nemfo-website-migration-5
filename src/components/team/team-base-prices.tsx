@@ -47,7 +47,7 @@ export default function TeamBasePrices() {
   const [editPrice, setEditPrice] = useState('');
   const [editUnit, setEditUnit] = useState('');
   const [editNotes, setEditNotes] = useState('');
-  const [hotelTab, setHotelTab] = useState<'sabda' | 'dariza'>('sabda');
+  const [hotelTab, setHotelTab] = useState<'sabda' | 'dariza' | 'cahaya'>('sabda');
   const [settingsReady, setSettingsReady] = useState(false);
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [settingsError, setSettingsError] = useState(false);
@@ -78,8 +78,9 @@ export default function TeamBasePrices() {
   });
 
   const rows = query.data ?? [];
-  const otherHotel = hotelTab === 'sabda' ? 'danau dariza' : 'sabda alam';
-  const tabRows = rows.filter((r) => !r.category.toLowerCase().includes(otherHotel));
+  const hotelNames = { sabda: 'sabda alam', dariza: 'danau dariza', cahaya: 'cahaya villa' } as const;
+  const otherHotels = Object.entries(hotelNames).filter(([key]) => key !== hotelTab).map(([, name]) => name);
+  const tabRows = rows.filter((r) => !otherHotels.some((name) => `${r.category} ${r.details ?? ''}`.toLowerCase().includes(name)));
   const entertainmentRows = rows.filter((r) => isEntertainmentItem(r.category, r.item));
   const decorationRows = rows.filter((r) => !isEntertainmentItem(r.category, r.item) && isDecorationItem(r.category, r.item));
 
@@ -458,7 +459,7 @@ export default function TeamBasePrices() {
 
       {!query.isLoading && !query.isError && rows.length > 0 && (
         <div role="tablist" aria-label="Pilihan hotel" className="mt-4 flex flex-wrap gap-2">
-          {([['sabda', 'Sabda Alam'], ['dariza', 'Danau Dariza']] as const).map(([key, label]) => (
+          {([['sabda', 'Sabda Alam'], ['dariza', 'Danau Dariza'], ['cahaya', 'Cahaya Villa']] as const).map(([key, label]) => (
             <button key={key} type="button" role="tab" aria-selected={hotelTab === key} onClick={() => setHotelTab(key)}
               className={`rounded-full border px-4 py-1.5 text-sm font-semibold ${hotelTab === key ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground'}`}>
               {label}

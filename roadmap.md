@@ -35,3 +35,5 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [ ] Akun admin: menunggu pemilik mengaktifkan lewat "Aktifkan akun" di /admin (email di daftar admin)
 - [ ] File unggahan lama (poster acara, dokumen tim, berkas lomba, foto yearbook): menunggu file dari pemilik
 - [ ] Publikasi dan pemindahan domain
+
+- [ ] Tambahkan cadangan otomatis harga dasar, paket tersimpan, dan pengali lembar kerja; unduh dan pulihkan lintas remix, dengan validasi dan akses pengelola.

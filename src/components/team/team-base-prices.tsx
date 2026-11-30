@@ -465,6 +465,19 @@ export default function TeamBasePrices() {
               {label}
             </button>
           ))}
+          {(() => {
+            const priced = tabRows.filter((r) => r.price !== null);
+            const allOn = priced.length > 0 && priced.every((r) => activeSet.has(r.id));
+            return (
+              <button type="button" onClick={() => setSelectedIds((prev) => {
+                const next = new Set(prev ?? []);
+                priced.forEach((r) => (allOn ? next.delete(r.id) : next.add(r.id)));
+                return next;
+              })} className="ml-auto rounded-full border border-border bg-card px-4 py-1.5 text-sm font-semibold">
+                {allOn ? 'Batalkan semua' : 'Pilih semua'}
+              </button>
+            );
+          })()}
         </div>
       )}
 

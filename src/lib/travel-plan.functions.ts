@@ -21,12 +21,10 @@ export const openTravelPlan = createServerFn({ method: "POST" })
     if (error) throw new Error('Paket belum dapat dibuka.');
     const saved = packages?.[0];
     const clientPackage: ClientPackage | null = saved ? { id: saved.id, name: saved.name, client: saved.client, pax: saved.pax, total: Number(saved.total), facilities: saved.facilities, options: (saved.options ?? []) as ClientPackage['options'] } : null;
-    if (clientPackage) return { plan: null, clientPackage };
     const { findTravelPlan } = await import("./travel-plan-access.server");
     const plan = findTravelPlan(data.code);
-    if (plan) return { plan, clientPackage: null as ClientPackage | null };
-    await new Promise(r => setTimeout(r, 500));
-    return { plan: null, clientPackage: null as ClientPackage | null };
+    if (!plan && !clientPackage) await new Promise(r => setTimeout(r, 500));
+    return { plan, clientPackage };
   });
 
 /** Team calculator data: client plans with costs, only for signed-in active team members. */

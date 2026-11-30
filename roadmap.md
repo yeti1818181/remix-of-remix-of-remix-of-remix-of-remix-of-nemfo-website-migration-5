@@ -39,3 +39,4 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [ ] Tambahkan cadangan otomatis harga dasar, paket tersimpan, dan pengali lembar kerja; unduh dan pulihkan lintas remix, dengan validasi dan akses pengelola.
 - [x] Periksa dan pulihkan data perhitungan GitHub yang hilang di lembar kerja tanpa menimpa perubahan pengguna.
 - [x] Masukkan 3 pilihan hotel sesuai lembar kerja ke halaman klien (kode Elnusa) supaya bisa direvisi nanti.
+- [x] Pertahankan isi lengkap halaman klien Elnusa dan hanya ganti bagian kartu penawaran harga dengan 3 pilihan hotel dari lembar kerja.

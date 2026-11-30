@@ -6,7 +6,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { openTravelPlan } from "@/lib/travel-plan.functions";
 import { useServerFn } from '@tanstack/react-start';
 import ClientPackageView from './client-package-view';
-import type { ClientPackage } from '@/lib/client-package';
+import type { ClientPackage, ClientPackageOption } from '@/lib/client-package';
 import { packageContents, packageTotal, packagePayment, packageSummaryLines, summaryRowCount, type TravelPlan } from "@/lib/travel-plan-cost";
 
 const rp = (n: number) => "Rp " + n.toLocaleString("id-ID");
@@ -20,7 +20,7 @@ export function ClientPlan() {
   const [busy, setBusy] = useState(false);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setError("");
-    try { const r = await openPlan({ data: { code } }); if (r.plan) setPlan(r.plan); else if (r.clientPackage) setClientPackage(r.clientPackage); else setError("Kode tidak cocok. Tanyakan kode ke tim Nempo."); }
+    try { const r = await openPlan({ data: { code } }); if (r.plan || r.clientPackage) { setPlan(r.plan); setClientPackage(r.clientPackage); } else setError("Kode tidak cocok. Tanyakan kode ke tim Nempo."); }
     catch { setError("Gagal membuka. Coba lagi."); } finally { setBusy(false); }
   };
 
@@ -35,7 +35,7 @@ export function ClientPlan() {
         <Button type="submit" size="lg" disabled={busy || !code.trim()}>{busy ? "Membuka…" : "Buka"}</Button>
       </form>
       {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
-    </div> : clientPackage ? <ClientPackageView value={clientPackage} /> : plan ? <PlanView plan={plan} /> : null}
+    </div> : plan ? <PlanView plan={plan} hotelOptions={clientPackage?.options} /> : clientPackage ? <ClientPackageView value={clientPackage} /> : null}
   </section>;
 }
 
@@ -49,7 +49,7 @@ function SectionHead({ no, eyebrow, title, desc, id }: { no: string; eyebrow: st
   </header>;
 }
 
-function PlanView({ plan }: { plan: TravelPlan }) {
+function PlanView({ plan, hotelOptions }: { plan: TravelPlan; hotelOptions?: ClientPackageOption[] }) {
   return <div className="tp-doc mt-4">
     <div className="travel-hero relative isolate overflow-hidden rounded-[2rem]">
       <img src={landscapeUrl} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
@@ -109,8 +109,17 @@ function PlanView({ plan }: { plan: TravelPlan }) {
     </section>
 
     <section className="tp-section" aria-labelledby="travel-pricelist" data-no-deer>
-      <SectionHead no="03" id="travel-pricelist" eyebrow="Pricelist" title="Beda paket, beda yang didapat" desc="Hemat berisi kebutuhan inti tanpa bus. Nyaman menambah bus pariwisata dan fotografer. Premium menggunakan bus legrest, dokumentasi foto + video, merchandise, serta team building." />
-      <PackageCarousel plan={plan} />
+      <SectionHead no="03" id="travel-pricelist" eyebrow="Pricelist" title={hotelOptions?.length ? "Pilihan hotel & total biaya" : "Beda paket, beda yang didapat"} desc={hotelOptions?.length ? "Bandingkan total biaya dan daftar layanan yang didapat untuk masing-masing pilihan hotel." : "Hemat berisi kebutuhan inti tanpa bus. Nyaman menambah bus pariwisata dan fotografer. Premium menggunakan bus legrest, dokumentasi foto + video, merchandise, serta team building."} />
+      {hotelOptions?.length ? <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {hotelOptions.map((option) => <article key={option.label} className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5">
+          <p className="break-words text-lg font-semibold">{option.label}</p>
+          {option.dates && <p className="mt-1 text-sm text-muted-foreground">{option.dates}</p>}
+          <p className="mt-4 break-words text-2xl font-semibold text-primary">{rp(option.total)}</p>
+          <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
+            {option.facilities.map((f, i) => <li key={i} className="flex min-w-0 gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><span className="min-w-0 break-words">{f}</span></li>)}
+          </ul>
+        </article>)}
+      </div> : <PackageCarousel plan={plan} />}
       <div className="tp-callout mt-10">
         <h4 className="flex items-center gap-2 font-semibold"><ScrollText className="size-4 text-primary" />Kebutuhan acara yang masih perlu dikonfirmasi</h4>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Belum tercantum sebagai biaya tersendiri atau spesifikasinya belum ditetapkan. Tidak otomatis termasuk dalam harga paket.</p>

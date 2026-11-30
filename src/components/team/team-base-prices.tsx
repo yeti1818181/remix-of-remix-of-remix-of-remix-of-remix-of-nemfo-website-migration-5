@@ -486,7 +486,23 @@ export default function TeamBasePrices() {
           <table className="w-full min-w-[1100px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
-                <th className="w-10 px-3 py-2.5 text-center font-semibold">Pilih</th>
+                <th className="w-10 px-3 py-2.5 text-center font-semibold">
+                  {(() => {
+                    const priced = tabRows.filter((r) => r.price !== null);
+                    const allOn = priced.length > 0 && priced.every((r) => activeSet.has(r.id));
+                    return (
+                      <label className="flex flex-col items-center gap-1">
+                        <input type="checkbox" aria-label="Centang semua" className="size-4" checked={allOn}
+                          onChange={() => setSelectedIds((prev) => {
+                            const next = new Set(prev ?? []);
+                            priced.forEach((r) => (allOn ? next.delete(r.id) : next.add(r.id)));
+                            return next;
+                          })} />
+                        Semua
+                      </label>
+                    );
+                  })()}
+                </th>
                 <th className="px-3 py-2.5 font-semibold">Kategori</th>
                 <th className="min-w-60 px-3 py-2.5 font-semibold">Item / Rincian</th>
                 <th className="px-3 py-2.5 text-right font-semibold">Harga Dasar</th>

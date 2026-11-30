@@ -81,6 +81,14 @@ export default function TeamBasePrices() {
   const hotelNames = { sabda: 'sabda alam', dariza: 'danau dariza', cahaya: 'cahaya villa' } as const;
   const otherHotels = Object.entries(hotelNames).filter(([key]) => key !== hotelTab).map(([, name]) => name);
   const tabRows = rows.filter((r) => !otherHotels.some((name) => `${r.category} ${r.details ?? ''}`.toLowerCase().includes(name)));
+  const hotelProfits = (Object.keys(hotelNames) as Array<keyof typeof hotelNames>).map((key) => {
+    const others = Object.entries(hotelNames).filter(([k]) => k !== key).map(([, n]) => n);
+    const own = rows.filter((r) => !others.some((n) => `${r.category} ${r.details ?? ''}`.toLowerCase().includes(n)));
+    const base = selectedBasePriceTotal(own, selectedIds ?? new Set<string>(), packageParticipantCount(Number(personalRoomsInput), Number(sharingInput)), crewCount({ people: Number(tlPeopleInput), days: Number(tlDaysInput) }), { men: Number(mcMenInput), women: Number(mcWomenInput) }, busCount({ buses: Number(busInput), days: Number(busDaysInput) }));
+    const pct = Number(markupInput) >= 0 ? Math.min(200, Number(markupInput) || 0) : 0;
+    const sell = applyMarkup(base, pct) ?? base;
+    return { key, base, sell, profit: sell - base };
+  });
   const entertainmentRows = rows.filter((r) => isEntertainmentItem(r.category, r.item));
   const decorationRows = rows.filter((r) => !isEntertainmentItem(r.category, r.item) && isDecorationItem(r.category, r.item));
 
@@ -458,10 +466,10 @@ export default function TeamBasePrices() {
       )}
 
       {!query.isLoading && !query.isError && rows.length > 0 && (
-        <div role="tablist" aria-label="Pilihan hotel" className="mt-4 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Pilihan hotel" className="mt-4 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
           {([['sabda', 'Sabda Alam · 16–18 Des'], ['dariza', 'Danau Dariza · 17–19 Des'], ['cahaya', 'Cahaya Villa · 20–22 Des']] as const).map(([key, label]) => (
             <button key={key} type="button" role="tab" aria-selected={hotelTab === key} onClick={() => setHotelTab(key)}
-              className={`rounded-full border px-4 py-1.5 text-sm font-semibold ${hotelTab === key ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground'}`}>
+              className={`min-w-0 truncate rounded-full border px-4 py-2 text-sm font-semibold ${hotelTab === key ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground'}`}>
               {label}
             </button>
           ))}
@@ -473,11 +481,24 @@ export default function TeamBasePrices() {
                 const next = new Set(prev ?? []);
                 priced.forEach((r) => (allOn ? next.delete(r.id) : next.add(r.id)));
                 return next;
-              })} className="ml-auto rounded-full border border-border bg-card px-4 py-1.5 text-sm font-semibold">
+              })} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold sm:ml-auto">
                 {allOn ? 'Batalkan semua' : 'Pilih semua'}
               </button>
             );
           })()}
+        </div>
+      )}
+
+      {!query.isLoading && !query.isError && rows.length > 0 && (
+        <div aria-label="Keuntungan per hotel" className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {hotelProfits.map((h) => (
+            <button key={h.key} type="button" onClick={() => setHotelTab(h.key)}
+              className={`rounded-lg border p-3 text-left text-sm ${hotelTab === h.key ? 'border-primary bg-primary/5' : 'border-border bg-card'}`}>
+              <span className="block font-semibold">{{ sabda: 'Sabda Alam', dariza: 'Danau Dariza', cahaya: 'Cahaya Villa' }[h.key]}</span>
+              <span className="block break-words text-muted-foreground">Dasar Rp{h.base.toLocaleString('id-ID')} · Jual Rp{h.sell.toLocaleString('id-ID')}</span>
+              <span className="block font-semibold text-primary">Keuntungan Rp{h.profit.toLocaleString('id-ID')}</span>
+            </button>
+          ))}
         </div>
       )}
 

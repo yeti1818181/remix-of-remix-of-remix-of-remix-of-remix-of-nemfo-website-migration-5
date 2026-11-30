@@ -1,0 +1,96 @@
+{
+  "source": "github:yuhiiii1212/remix-of-remix-of-remix-of-remix-of-remix-of-nemfo-website-migration-5",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start app (NEMPO organizer site, admin, team workspace, Garut Beans, GGS Hair Studio)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "schema",
+      "source": "database/nempo-database.sql + docs/schema-baseline + generated types (profiles, team_*, page_content, portfolio_events, lomba_pendaftaran)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "records",
+      "source": "bundled seed rows only (banners, partners, portfolio_events, MusiComedy event, admin allowlist, tour-travel content); no record export in repo",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "bundled rows seeded (11 banners, 7 partners, 12 portfolio events, MusiComedy event, allowlist, tour-travel text); media_archive row not loaded (src/data/media-archive.json is its source); import CSV/JSON exports of any other old data"
+    },
+    {
+      "capability": "auth identities",
+      "source": "old Lovable Cloud accounts (not in repo)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "no user export in repo; admin signs up via \"Aktifkan akun\" with allowlisted email; nempoteam account + profiles/team_members rows to be created with owner"
+    },
+    {
+      "capability": "authorization",
+      "source": "user_roles + has_role + admin_allowlist trigger + team membership functions",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "anon insert validation, anon read denial checked; admin/team paths need a signed-in account to verify"
+    },
+    {
+      "capability": "storage buckets",
+      "source": "yearbook-moments, lomba-pendaftaran, event-posters, team-documents",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "old buckets (not in repo)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "re-upload existing files if any"
+    },
+    {
+      "capability": "media pointers",
+      "source": "13 src/assets/*.asset.json pointing at an older project",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "13 pointers re-hosted in this project"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "src/routes/api/*",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "/api/banners, /api/partners, /api/events answer; event-poster and garut-beans-unlock preserved"
+    },
+    {
+      "capability": "schedules",
+      "source": "cron-auth helper present; call sites to inspect",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "none in source"
+    },
+    {
+      "capability": "secrets",
+      "source": "process.env call sites",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "only Cloud-managed keys used"
+    },
+    {
+      "capability": "cutover",
+      "source": "old project / domain",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "publish and move domain when ready"
+    },
+    {
+      "capability": "verification",
+      "source": "build, tests, key routes",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "build OK, 98 test files pass, home/admin/team/portofolio/lomba render, public form write checked; signed-in flows unverified"
+    }
+  ]
+}

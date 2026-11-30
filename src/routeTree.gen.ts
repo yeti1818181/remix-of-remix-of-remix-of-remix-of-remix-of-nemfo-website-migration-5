@@ -10,33 +10,699 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
+import { Route as BackupRouteImport } from './routes/backup'
+import { Route as BusinessSystemRouteImport } from './routes/business-system'
+import { Route as ClientAccessRouteImport } from './routes/client-access'
+import { Route as CustomGarutRouteImport } from './routes/custom-garut'
+import { Route as DesignCreativeRouteImport } from './routes/design-creative'
+import { Route as GarutBeansRouteImport } from './routes/garut-beans'
+import { Route as GgsHairStudioRouteImport } from './routes/ggs-hair-studio'
+import { Route as LombaRouteImport } from './routes/lomba'
+import { Route as MerchandiseRouteImport } from './routes/merchandise'
+import { Route as PasarSeniGarut2026RouteImport } from './routes/pasar-seni-garut-2026'
+import { Route as ProdukCustomRouteImport } from './routes/produk-custom'
+import { Route as SosmedManagementRouteImport } from './routes/sosmed-management'
+import { Route as TalentRouteImport } from './routes/talent'
+import { Route as TeamRouteImport } from './routes/team'
+import { Route as TourTravelRouteImport } from './routes/tour-travel'
+import { Route as TumblerCustomRouteImport } from './routes/tumbler-custom'
+import { Route as WebDevelopmentRouteImport } from './routes/web-development'
+import { Route as WeddingInvitationRouteImport } from './routes/wedding-invitation'
+import { Route as WeddingOrganizerRouteImport } from './routes/wedding-organizer'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminSplatRouteImport } from './routes/admin.$'
+import { Route as ApiSplatRouteImport } from './routes/api/$'
+import { Route as ApiBackupRouteImport } from './routes/api/backup'
+import { Route as CmsIndexRouteImport } from './routes/cms.index'
+import { Route as CmsSplatRouteImport } from './routes/cms.$'
+import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
+import { Route as GgsHairStudioSplatRouteImport } from './routes/ggs-hair-studio.$'
+import { Route as ProgramPasarSeniGarutRouteImport } from './routes/program.pasar-seni-garut'
+import { Route as TourTravelKlienRouteImport } from './routes/tour-travel.klien'
+import { Route as YearBookEventRouteImport } from './routes/year-book.event'
+import { Route as YearBookGengGrupRouteImport } from './routes/year-book.geng-grup'
+import { Route as YearBookKomunitasRouteImport } from './routes/year-book.komunitas'
+import { Route as YearBookOrganisasiRouteImport } from './routes/year-book.organisasi'
+import { Route as YearBookUcapanSpesialRouteImport } from './routes/year-book.ucapan-spesial'
+import { Route as ApiGgsSplatRouteImport } from './routes/api/ggs/$'
+import { Route as ApiPublicGarutBeansUnlockRouteImport } from './routes/api/public/garut-beans-unlock'
+import { Route as WeddingInvitationTemaBiruTamanRouteImport } from './routes/wedding-invitation.tema.biru-taman'
+import { Route as WeddingInvitationTemaBiruTamanTanpaFotoRouteImport } from './routes/wedding-invitation.tema.biru-taman-tanpa-foto'
+import { Route as WeddingInvitationTemaHitamMewahRouteImport } from './routes/wedding-invitation.tema.hitam-mewah'
+import { Route as WeddingInvitationTemaHitamMewahTanpaFotoRouteImport } from './routes/wedding-invitation.tema.hitam-mewah-tanpa-foto'
+import { Route as WeddingInvitationTemaMerahMarunRouteImport } from './routes/wedding-invitation.tema.merah-marun'
+import { Route as WeddingInvitationTemaMerahMarunTanpaFotoRouteImport } from './routes/wedding-invitation.tema.merah-marun-tanpa-foto'
+import { Route as WeddingInvitationTemaMoccaHangatRouteImport } from './routes/wedding-invitation.tema.mocca-hangat'
+import { Route as WeddingInvitationTemaMoccaHangatTanpaFotoRouteImport } from './routes/wedding-invitation.tema.mocca-hangat-tanpa-foto'
+import { Route as WeddingInvitationTemaNavyEleganRouteImport } from './routes/wedding-invitation.tema.navy-elegan'
+import { Route as WeddingInvitationTemaNavyEleganTanpaFotoRouteImport } from './routes/wedding-invitation.tema.navy-elegan-tanpa-foto'
+import { Route as WeddingInvitationTemaPeachKlasikTanpaFotoRouteImport } from './routes/wedding-invitation.tema.peach-klasik-tanpa-foto'
+import { Route as WeddingInvitationTemaRoseDustyRouteImport } from './routes/wedding-invitation.tema.rose-dusty'
+import { Route as WeddingInvitationTemaRoseDustyTanpaFotoRouteImport } from './routes/wedding-invitation.tema.rose-dusty-tanpa-foto'
+import { Route as ApiPublicEventPosterSplatRouteImport } from './routes/api/public/event-poster.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BackupRoute = BackupRouteImport.update({
+  id: '/backup',
+  path: '/backup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessSystemRoute = BusinessSystemRouteImport.update({
+  id: '/business-system',
+  path: '/business-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientAccessRoute = ClientAccessRouteImport.update({
+  id: '/client-access',
+  path: '/client-access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomGarutRoute = CustomGarutRouteImport.update({
+  id: '/custom-garut',
+  path: '/custom-garut',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignCreativeRoute = DesignCreativeRouteImport.update({
+  id: '/design-creative',
+  path: '/design-creative',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GarutBeansRoute = GarutBeansRouteImport.update({
+  id: '/garut-beans',
+  path: '/garut-beans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GgsHairStudioRoute = GgsHairStudioRouteImport.update({
+  id: '/ggs-hair-studio',
+  path: '/ggs-hair-studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LombaRoute = LombaRouteImport.update({
+  id: '/lomba',
+  path: '/lomba',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerchandiseRoute = MerchandiseRouteImport.update({
+  id: '/merchandise',
+  path: '/merchandise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PasarSeniGarut2026Route = PasarSeniGarut2026RouteImport.update({
+  id: '/pasar-seni-garut-2026',
+  path: '/pasar-seni-garut-2026',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdukCustomRoute = ProdukCustomRouteImport.update({
+  id: '/produk-custom',
+  path: '/produk-custom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SosmedManagementRoute = SosmedManagementRouteImport.update({
+  id: '/sosmed-management',
+  path: '/sosmed-management',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TalentRoute = TalentRouteImport.update({
+  id: '/talent',
+  path: '/talent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourTravelRoute = TourTravelRouteImport.update({
+  id: '/tour-travel',
+  path: '/tour-travel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TumblerCustomRoute = TumblerCustomRouteImport.update({
+  id: '/tumbler-custom',
+  path: '/tumbler-custom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDevelopmentRoute = WebDevelopmentRouteImport.update({
+  id: '/web-development',
+  path: '/web-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeddingInvitationRoute = WeddingInvitationRouteImport.update({
+  id: '/wedding-invitation',
+  path: '/wedding-invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeddingOrganizerRoute = WeddingOrganizerRouteImport.update({
+  id: '/wedding-organizer',
+  path: '/wedding-organizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSplatRoute = AdminSplatRouteImport.update({
+  id: '/admin/$',
+  path: '/admin/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBackupRoute = ApiBackupRouteImport.update({
+  id: '/api/backup',
+  path: '/api/backup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CmsIndexRoute = CmsIndexRouteImport.update({
+  id: '/cms/',
+  path: '/cms/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CmsSplatRoute = CmsSplatRouteImport.update({
+  id: '/cms/$',
+  path: '/cms/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GarutBeansSplatRoute = GarutBeansSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => GarutBeansRoute,
+} as any)
+const GgsHairStudioSplatRoute = GgsHairStudioSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => GgsHairStudioRoute,
+} as any)
+const ProgramPasarSeniGarutRoute = ProgramPasarSeniGarutRouteImport.update({
+  id: '/program/pasar-seni-garut',
+  path: '/program/pasar-seni-garut',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourTravelKlienRoute = TourTravelKlienRouteImport.update({
+  id: '/klien',
+  path: '/klien',
+  getParentRoute: () => TourTravelRoute,
+} as any)
+const YearBookEventRoute = YearBookEventRouteImport.update({
+  id: '/year-book/event',
+  path: '/year-book/event',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YearBookGengGrupRoute = YearBookGengGrupRouteImport.update({
+  id: '/year-book/geng-grup',
+  path: '/year-book/geng-grup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YearBookKomunitasRoute = YearBookKomunitasRouteImport.update({
+  id: '/year-book/komunitas',
+  path: '/year-book/komunitas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YearBookOrganisasiRoute = YearBookOrganisasiRouteImport.update({
+  id: '/year-book/organisasi',
+  path: '/year-book/organisasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YearBookUcapanSpesialRoute = YearBookUcapanSpesialRouteImport.update({
+  id: '/year-book/ucapan-spesial',
+  path: '/year-book/ucapan-spesial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGgsSplatRoute = ApiGgsSplatRouteImport.update({
+  id: '/api/ggs/$',
+  path: '/api/ggs/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicGarutBeansUnlockRoute =
+  ApiPublicGarutBeansUnlockRouteImport.update({
+    id: '/api/public/garut-beans-unlock',
+    path: '/api/public/garut-beans-unlock',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WeddingInvitationTemaBiruTamanRoute =
+  WeddingInvitationTemaBiruTamanRouteImport.update({
+    id: '/tema/biru-taman',
+    path: '/tema/biru-taman',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaBiruTamanTanpaFotoRoute =
+  WeddingInvitationTemaBiruTamanTanpaFotoRouteImport.update({
+    id: '/tema/biru-taman-tanpa-foto',
+    path: '/tema/biru-taman-tanpa-foto',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaHitamMewahRoute =
+  WeddingInvitationTemaHitamMewahRouteImport.update({
+    id: '/tema/hitam-mewah',
+    path: '/tema/hitam-mewah',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaHitamMewahTanpaFotoRoute =
+  WeddingInvitationTemaHitamMewahTanpaFotoRouteImport.update({
+    id: '/tema/hitam-mewah-tanpa-foto',
+    path: '/tema/hitam-mewah-tanpa-foto',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaMerahMarunRoute =
+  WeddingInvitationTemaMerahMarunRouteImport.update({
+    id: '/tema/merah-marun',
+    path: '/tema/merah-marun',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaMerahMarunTanpaFotoRoute =
+  WeddingInvitationTemaMerahMarunTanpaFotoRouteImport.update({
+    id: '/tema/merah-marun-tanpa-foto',
+    path: '/tema/merah-marun-tanpa-foto',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaMoccaHangatRoute =
+  WeddingInvitationTemaMoccaHangatRouteImport.update({
+    id: '/tema/mocca-hangat',
+    path: '/tema/mocca-hangat',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaMoccaHangatTanpaFotoRoute =
+  WeddingInvitationTemaMoccaHangatTanpaFotoRouteImport.update({
+    id: '/tema/mocca-hangat-tanpa-foto',
+    path: '/tema/mocca-hangat-tanpa-foto',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaNavyEleganRoute =
+  WeddingInvitationTemaNavyEleganRouteImport.update({
+    id: '/tema/navy-elegan',
+    path: '/tema/navy-elegan',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaNavyEleganTanpaFotoRoute =
+  WeddingInvitationTemaNavyEleganTanpaFotoRouteImport.update({
+    id: '/tema/navy-elegan-tanpa-foto',
+    path: '/tema/navy-elegan-tanpa-foto',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaPeachKlasikTanpaFotoRoute =
+  WeddingInvitationTemaPeachKlasikTanpaFotoRouteImport.update({
+    id: '/tema/peach-klasik-tanpa-foto',
+    path: '/tema/peach-klasik-tanpa-foto',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaRoseDustyRoute =
+  WeddingInvitationTemaRoseDustyRouteImport.update({
+    id: '/tema/rose-dusty',
+    path: '/tema/rose-dusty',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const WeddingInvitationTemaRoseDustyTanpaFotoRoute =
+  WeddingInvitationTemaRoseDustyTanpaFotoRouteImport.update({
+    id: '/tema/rose-dusty-tanpa-foto',
+    path: '/tema/rose-dusty-tanpa-foto',
+    getParentRoute: () => WeddingInvitationRoute,
+  } as any)
+const ApiPublicEventPosterSplatRoute =
+  ApiPublicEventPosterSplatRouteImport.update({
+    id: '/api/public/event-poster/$',
+    path: '/api/public/event-poster/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/backup': typeof BackupRoute
+  '/business-system': typeof BusinessSystemRoute
+  '/client-access': typeof ClientAccessRoute
+  '/custom-garut': typeof CustomGarutRoute
+  '/design-creative': typeof DesignCreativeRoute
+  '/garut-beans': typeof GarutBeansRouteWithChildren
+  '/ggs-hair-studio': typeof GgsHairStudioRouteWithChildren
+  '/lomba': typeof LombaRoute
+  '/merchandise': typeof MerchandiseRoute
+  '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
+  '/produk-custom': typeof ProdukCustomRoute
+  '/sosmed-management': typeof SosmedManagementRoute
+  '/talent': typeof TalentRoute
+  '/team': typeof TeamRoute
+  '/tour-travel': typeof TourTravelRouteWithChildren
+  '/tumbler-custom': typeof TumblerCustomRoute
+  '/web-development': typeof WebDevelopmentRoute
+  '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
+  '/wedding-organizer': typeof WeddingOrganizerRoute
+  '/admin/$': typeof AdminSplatRoute
+  '/api/$': typeof ApiSplatRoute
+  '/api/backup': typeof ApiBackupRoute
+  '/cms/$': typeof CmsSplatRoute
+  '/garut-beans/$': typeof GarutBeansSplatRoute
+  '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
+  '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
+  '/tour-travel/klien': typeof TourTravelKlienRoute
+  '/year-book/event': typeof YearBookEventRoute
+  '/year-book/geng-grup': typeof YearBookGengGrupRoute
+  '/year-book/komunitas': typeof YearBookKomunitasRoute
+  '/year-book/organisasi': typeof YearBookOrganisasiRoute
+  '/year-book/ucapan-spesial': typeof YearBookUcapanSpesialRoute
+  '/admin/': typeof AdminIndexRoute
+  '/cms/': typeof CmsIndexRoute
+  '/api/ggs/$': typeof ApiGgsSplatRoute
+  '/api/public/garut-beans-unlock': typeof ApiPublicGarutBeansUnlockRoute
+  '/wedding-invitation/tema/biru-taman': typeof WeddingInvitationTemaBiruTamanRoute
+  '/wedding-invitation/tema/biru-taman-tanpa-foto': typeof WeddingInvitationTemaBiruTamanTanpaFotoRoute
+  '/wedding-invitation/tema/hitam-mewah': typeof WeddingInvitationTemaHitamMewahRoute
+  '/wedding-invitation/tema/hitam-mewah-tanpa-foto': typeof WeddingInvitationTemaHitamMewahTanpaFotoRoute
+  '/wedding-invitation/tema/merah-marun': typeof WeddingInvitationTemaMerahMarunRoute
+  '/wedding-invitation/tema/merah-marun-tanpa-foto': typeof WeddingInvitationTemaMerahMarunTanpaFotoRoute
+  '/wedding-invitation/tema/mocca-hangat': typeof WeddingInvitationTemaMoccaHangatRoute
+  '/wedding-invitation/tema/mocca-hangat-tanpa-foto': typeof WeddingInvitationTemaMoccaHangatTanpaFotoRoute
+  '/wedding-invitation/tema/navy-elegan': typeof WeddingInvitationTemaNavyEleganRoute
+  '/wedding-invitation/tema/navy-elegan-tanpa-foto': typeof WeddingInvitationTemaNavyEleganTanpaFotoRoute
+  '/wedding-invitation/tema/peach-klasik-tanpa-foto': typeof WeddingInvitationTemaPeachKlasikTanpaFotoRoute
+  '/wedding-invitation/tema/rose-dusty': typeof WeddingInvitationTemaRoseDustyRoute
+  '/wedding-invitation/tema/rose-dusty-tanpa-foto': typeof WeddingInvitationTemaRoseDustyTanpaFotoRoute
+  '/api/public/event-poster/$': typeof ApiPublicEventPosterSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/backup': typeof BackupRoute
+  '/business-system': typeof BusinessSystemRoute
+  '/client-access': typeof ClientAccessRoute
+  '/custom-garut': typeof CustomGarutRoute
+  '/design-creative': typeof DesignCreativeRoute
+  '/garut-beans': typeof GarutBeansRouteWithChildren
+  '/ggs-hair-studio': typeof GgsHairStudioRouteWithChildren
+  '/lomba': typeof LombaRoute
+  '/merchandise': typeof MerchandiseRoute
+  '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
+  '/produk-custom': typeof ProdukCustomRoute
+  '/sosmed-management': typeof SosmedManagementRoute
+  '/talent': typeof TalentRoute
+  '/team': typeof TeamRoute
+  '/tour-travel': typeof TourTravelRouteWithChildren
+  '/tumbler-custom': typeof TumblerCustomRoute
+  '/web-development': typeof WebDevelopmentRoute
+  '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
+  '/wedding-organizer': typeof WeddingOrganizerRoute
+  '/admin/$': typeof AdminSplatRoute
+  '/api/$': typeof ApiSplatRoute
+  '/api/backup': typeof ApiBackupRoute
+  '/cms/$': typeof CmsSplatRoute
+  '/garut-beans/$': typeof GarutBeansSplatRoute
+  '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
+  '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
+  '/tour-travel/klien': typeof TourTravelKlienRoute
+  '/year-book/event': typeof YearBookEventRoute
+  '/year-book/geng-grup': typeof YearBookGengGrupRoute
+  '/year-book/komunitas': typeof YearBookKomunitasRoute
+  '/year-book/organisasi': typeof YearBookOrganisasiRoute
+  '/year-book/ucapan-spesial': typeof YearBookUcapanSpesialRoute
+  '/admin': typeof AdminIndexRoute
+  '/cms': typeof CmsIndexRoute
+  '/api/ggs/$': typeof ApiGgsSplatRoute
+  '/api/public/garut-beans-unlock': typeof ApiPublicGarutBeansUnlockRoute
+  '/wedding-invitation/tema/biru-taman': typeof WeddingInvitationTemaBiruTamanRoute
+  '/wedding-invitation/tema/biru-taman-tanpa-foto': typeof WeddingInvitationTemaBiruTamanTanpaFotoRoute
+  '/wedding-invitation/tema/hitam-mewah': typeof WeddingInvitationTemaHitamMewahRoute
+  '/wedding-invitation/tema/hitam-mewah-tanpa-foto': typeof WeddingInvitationTemaHitamMewahTanpaFotoRoute
+  '/wedding-invitation/tema/merah-marun': typeof WeddingInvitationTemaMerahMarunRoute
+  '/wedding-invitation/tema/merah-marun-tanpa-foto': typeof WeddingInvitationTemaMerahMarunTanpaFotoRoute
+  '/wedding-invitation/tema/mocca-hangat': typeof WeddingInvitationTemaMoccaHangatRoute
+  '/wedding-invitation/tema/mocca-hangat-tanpa-foto': typeof WeddingInvitationTemaMoccaHangatTanpaFotoRoute
+  '/wedding-invitation/tema/navy-elegan': typeof WeddingInvitationTemaNavyEleganRoute
+  '/wedding-invitation/tema/navy-elegan-tanpa-foto': typeof WeddingInvitationTemaNavyEleganTanpaFotoRoute
+  '/wedding-invitation/tema/peach-klasik-tanpa-foto': typeof WeddingInvitationTemaPeachKlasikTanpaFotoRoute
+  '/wedding-invitation/tema/rose-dusty': typeof WeddingInvitationTemaRoseDustyRoute
+  '/wedding-invitation/tema/rose-dusty-tanpa-foto': typeof WeddingInvitationTemaRoseDustyTanpaFotoRoute
+  '/api/public/event-poster/$': typeof ApiPublicEventPosterSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/backup': typeof BackupRoute
+  '/business-system': typeof BusinessSystemRoute
+  '/client-access': typeof ClientAccessRoute
+  '/custom-garut': typeof CustomGarutRoute
+  '/design-creative': typeof DesignCreativeRoute
+  '/garut-beans': typeof GarutBeansRouteWithChildren
+  '/ggs-hair-studio': typeof GgsHairStudioRouteWithChildren
+  '/lomba': typeof LombaRoute
+  '/merchandise': typeof MerchandiseRoute
+  '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
+  '/produk-custom': typeof ProdukCustomRoute
+  '/sosmed-management': typeof SosmedManagementRoute
+  '/talent': typeof TalentRoute
+  '/team': typeof TeamRoute
+  '/tour-travel': typeof TourTravelRouteWithChildren
+  '/tumbler-custom': typeof TumblerCustomRoute
+  '/web-development': typeof WebDevelopmentRoute
+  '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
+  '/wedding-organizer': typeof WeddingOrganizerRoute
+  '/admin/$': typeof AdminSplatRoute
+  '/api/$': typeof ApiSplatRoute
+  '/api/backup': typeof ApiBackupRoute
+  '/cms/$': typeof CmsSplatRoute
+  '/garut-beans/$': typeof GarutBeansSplatRoute
+  '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
+  '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
+  '/tour-travel/klien': typeof TourTravelKlienRoute
+  '/year-book/event': typeof YearBookEventRoute
+  '/year-book/geng-grup': typeof YearBookGengGrupRoute
+  '/year-book/komunitas': typeof YearBookKomunitasRoute
+  '/year-book/organisasi': typeof YearBookOrganisasiRoute
+  '/year-book/ucapan-spesial': typeof YearBookUcapanSpesialRoute
+  '/admin/': typeof AdminIndexRoute
+  '/cms/': typeof CmsIndexRoute
+  '/api/ggs/$': typeof ApiGgsSplatRoute
+  '/api/public/garut-beans-unlock': typeof ApiPublicGarutBeansUnlockRoute
+  '/wedding-invitation/tema/biru-taman': typeof WeddingInvitationTemaBiruTamanRoute
+  '/wedding-invitation/tema/biru-taman-tanpa-foto': typeof WeddingInvitationTemaBiruTamanTanpaFotoRoute
+  '/wedding-invitation/tema/hitam-mewah': typeof WeddingInvitationTemaHitamMewahRoute
+  '/wedding-invitation/tema/hitam-mewah-tanpa-foto': typeof WeddingInvitationTemaHitamMewahTanpaFotoRoute
+  '/wedding-invitation/tema/merah-marun': typeof WeddingInvitationTemaMerahMarunRoute
+  '/wedding-invitation/tema/merah-marun-tanpa-foto': typeof WeddingInvitationTemaMerahMarunTanpaFotoRoute
+  '/wedding-invitation/tema/mocca-hangat': typeof WeddingInvitationTemaMoccaHangatRoute
+  '/wedding-invitation/tema/mocca-hangat-tanpa-foto': typeof WeddingInvitationTemaMoccaHangatTanpaFotoRoute
+  '/wedding-invitation/tema/navy-elegan': typeof WeddingInvitationTemaNavyEleganRoute
+  '/wedding-invitation/tema/navy-elegan-tanpa-foto': typeof WeddingInvitationTemaNavyEleganTanpaFotoRoute
+  '/wedding-invitation/tema/peach-klasik-tanpa-foto': typeof WeddingInvitationTemaPeachKlasikTanpaFotoRoute
+  '/wedding-invitation/tema/rose-dusty': typeof WeddingInvitationTemaRoseDustyRoute
+  '/wedding-invitation/tema/rose-dusty-tanpa-foto': typeof WeddingInvitationTemaRoseDustyTanpaFotoRoute
+  '/api/public/event-poster/$': typeof ApiPublicEventPosterSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$'
+    | '/backup'
+    | '/business-system'
+    | '/client-access'
+    | '/custom-garut'
+    | '/design-creative'
+    | '/garut-beans'
+    | '/ggs-hair-studio'
+    | '/lomba'
+    | '/merchandise'
+    | '/pasar-seni-garut-2026'
+    | '/produk-custom'
+    | '/sosmed-management'
+    | '/talent'
+    | '/team'
+    | '/tour-travel'
+    | '/tumbler-custom'
+    | '/web-development'
+    | '/wedding-invitation'
+    | '/wedding-organizer'
+    | '/admin/$'
+    | '/api/$'
+    | '/api/backup'
+    | '/cms/$'
+    | '/garut-beans/$'
+    | '/ggs-hair-studio/$'
+    | '/program/pasar-seni-garut'
+    | '/tour-travel/klien'
+    | '/year-book/event'
+    | '/year-book/geng-grup'
+    | '/year-book/komunitas'
+    | '/year-book/organisasi'
+    | '/year-book/ucapan-spesial'
+    | '/admin/'
+    | '/cms/'
+    | '/api/ggs/$'
+    | '/api/public/garut-beans-unlock'
+    | '/wedding-invitation/tema/biru-taman'
+    | '/wedding-invitation/tema/biru-taman-tanpa-foto'
+    | '/wedding-invitation/tema/hitam-mewah'
+    | '/wedding-invitation/tema/hitam-mewah-tanpa-foto'
+    | '/wedding-invitation/tema/merah-marun'
+    | '/wedding-invitation/tema/merah-marun-tanpa-foto'
+    | '/wedding-invitation/tema/mocca-hangat'
+    | '/wedding-invitation/tema/mocca-hangat-tanpa-foto'
+    | '/wedding-invitation/tema/navy-elegan'
+    | '/wedding-invitation/tema/navy-elegan-tanpa-foto'
+    | '/wedding-invitation/tema/peach-klasik-tanpa-foto'
+    | '/wedding-invitation/tema/rose-dusty'
+    | '/wedding-invitation/tema/rose-dusty-tanpa-foto'
+    | '/api/public/event-poster/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$'
+    | '/backup'
+    | '/business-system'
+    | '/client-access'
+    | '/custom-garut'
+    | '/design-creative'
+    | '/garut-beans'
+    | '/ggs-hair-studio'
+    | '/lomba'
+    | '/merchandise'
+    | '/pasar-seni-garut-2026'
+    | '/produk-custom'
+    | '/sosmed-management'
+    | '/talent'
+    | '/team'
+    | '/tour-travel'
+    | '/tumbler-custom'
+    | '/web-development'
+    | '/wedding-invitation'
+    | '/wedding-organizer'
+    | '/admin/$'
+    | '/api/$'
+    | '/api/backup'
+    | '/cms/$'
+    | '/garut-beans/$'
+    | '/ggs-hair-studio/$'
+    | '/program/pasar-seni-garut'
+    | '/tour-travel/klien'
+    | '/year-book/event'
+    | '/year-book/geng-grup'
+    | '/year-book/komunitas'
+    | '/year-book/organisasi'
+    | '/year-book/ucapan-spesial'
+    | '/admin'
+    | '/cms'
+    | '/api/ggs/$'
+    | '/api/public/garut-beans-unlock'
+    | '/wedding-invitation/tema/biru-taman'
+    | '/wedding-invitation/tema/biru-taman-tanpa-foto'
+    | '/wedding-invitation/tema/hitam-mewah'
+    | '/wedding-invitation/tema/hitam-mewah-tanpa-foto'
+    | '/wedding-invitation/tema/merah-marun'
+    | '/wedding-invitation/tema/merah-marun-tanpa-foto'
+    | '/wedding-invitation/tema/mocca-hangat'
+    | '/wedding-invitation/tema/mocca-hangat-tanpa-foto'
+    | '/wedding-invitation/tema/navy-elegan'
+    | '/wedding-invitation/tema/navy-elegan-tanpa-foto'
+    | '/wedding-invitation/tema/peach-klasik-tanpa-foto'
+    | '/wedding-invitation/tema/rose-dusty'
+    | '/wedding-invitation/tema/rose-dusty-tanpa-foto'
+    | '/api/public/event-poster/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/$'
+    | '/backup'
+    | '/business-system'
+    | '/client-access'
+    | '/custom-garut'
+    | '/design-creative'
+    | '/garut-beans'
+    | '/ggs-hair-studio'
+    | '/lomba'
+    | '/merchandise'
+    | '/pasar-seni-garut-2026'
+    | '/produk-custom'
+    | '/sosmed-management'
+    | '/talent'
+    | '/team'
+    | '/tour-travel'
+    | '/tumbler-custom'
+    | '/web-development'
+    | '/wedding-invitation'
+    | '/wedding-organizer'
+    | '/admin/$'
+    | '/api/$'
+    | '/api/backup'
+    | '/cms/$'
+    | '/garut-beans/$'
+    | '/ggs-hair-studio/$'
+    | '/program/pasar-seni-garut'
+    | '/tour-travel/klien'
+    | '/year-book/event'
+    | '/year-book/geng-grup'
+    | '/year-book/komunitas'
+    | '/year-book/organisasi'
+    | '/year-book/ucapan-spesial'
+    | '/admin/'
+    | '/cms/'
+    | '/api/ggs/$'
+    | '/api/public/garut-beans-unlock'
+    | '/wedding-invitation/tema/biru-taman'
+    | '/wedding-invitation/tema/biru-taman-tanpa-foto'
+    | '/wedding-invitation/tema/hitam-mewah'
+    | '/wedding-invitation/tema/hitam-mewah-tanpa-foto'
+    | '/wedding-invitation/tema/merah-marun'
+    | '/wedding-invitation/tema/merah-marun-tanpa-foto'
+    | '/wedding-invitation/tema/mocca-hangat'
+    | '/wedding-invitation/tema/mocca-hangat-tanpa-foto'
+    | '/wedding-invitation/tema/navy-elegan'
+    | '/wedding-invitation/tema/navy-elegan-tanpa-foto'
+    | '/wedding-invitation/tema/peach-klasik-tanpa-foto'
+    | '/wedding-invitation/tema/rose-dusty'
+    | '/wedding-invitation/tema/rose-dusty-tanpa-foto'
+    | '/api/public/event-poster/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
+  BackupRoute: typeof BackupRoute
+  BusinessSystemRoute: typeof BusinessSystemRoute
+  ClientAccessRoute: typeof ClientAccessRoute
+  CustomGarutRoute: typeof CustomGarutRoute
+  DesignCreativeRoute: typeof DesignCreativeRoute
+  GarutBeansRoute: typeof GarutBeansRouteWithChildren
+  GgsHairStudioRoute: typeof GgsHairStudioRouteWithChildren
+  LombaRoute: typeof LombaRoute
+  MerchandiseRoute: typeof MerchandiseRoute
+  PasarSeniGarut2026Route: typeof PasarSeniGarut2026Route
+  ProdukCustomRoute: typeof ProdukCustomRoute
+  SosmedManagementRoute: typeof SosmedManagementRoute
+  TalentRoute: typeof TalentRoute
+  TeamRoute: typeof TeamRoute
+  TourTravelRoute: typeof TourTravelRouteWithChildren
+  TumblerCustomRoute: typeof TumblerCustomRoute
+  WebDevelopmentRoute: typeof WebDevelopmentRoute
+  WeddingInvitationRoute: typeof WeddingInvitationRouteWithChildren
+  WeddingOrganizerRoute: typeof WeddingOrganizerRoute
+  AdminSplatRoute: typeof AdminSplatRoute
+  ApiSplatRoute: typeof ApiSplatRoute
+  ApiBackupRoute: typeof ApiBackupRoute
+  CmsSplatRoute: typeof CmsSplatRoute
+  ProgramPasarSeniGarutRoute: typeof ProgramPasarSeniGarutRoute
+  YearBookEventRoute: typeof YearBookEventRoute
+  YearBookGengGrupRoute: typeof YearBookGengGrupRoute
+  YearBookKomunitasRoute: typeof YearBookKomunitasRoute
+  YearBookOrganisasiRoute: typeof YearBookOrganisasiRoute
+  YearBookUcapanSpesialRoute: typeof YearBookUcapanSpesialRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  CmsIndexRoute: typeof CmsIndexRoute
+  ApiGgsSplatRoute: typeof ApiGgsSplatRoute
+  ApiPublicGarutBeansUnlockRoute: typeof ApiPublicGarutBeansUnlockRoute
+  ApiPublicEventPosterSplatRoute: typeof ApiPublicEventPosterSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +714,481 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/backup': {
+      id: '/backup'
+      path: '/backup'
+      fullPath: '/backup'
+      preLoaderRoute: typeof BackupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business-system': {
+      id: '/business-system'
+      path: '/business-system'
+      fullPath: '/business-system'
+      preLoaderRoute: typeof BusinessSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/client-access': {
+      id: '/client-access'
+      path: '/client-access'
+      fullPath: '/client-access'
+      preLoaderRoute: typeof ClientAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/custom-garut': {
+      id: '/custom-garut'
+      path: '/custom-garut'
+      fullPath: '/custom-garut'
+      preLoaderRoute: typeof CustomGarutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design-creative': {
+      id: '/design-creative'
+      path: '/design-creative'
+      fullPath: '/design-creative'
+      preLoaderRoute: typeof DesignCreativeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/garut-beans': {
+      id: '/garut-beans'
+      path: '/garut-beans'
+      fullPath: '/garut-beans'
+      preLoaderRoute: typeof GarutBeansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ggs-hair-studio': {
+      id: '/ggs-hair-studio'
+      path: '/ggs-hair-studio'
+      fullPath: '/ggs-hair-studio'
+      preLoaderRoute: typeof GgsHairStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lomba': {
+      id: '/lomba'
+      path: '/lomba'
+      fullPath: '/lomba'
+      preLoaderRoute: typeof LombaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merchandise': {
+      id: '/merchandise'
+      path: '/merchandise'
+      fullPath: '/merchandise'
+      preLoaderRoute: typeof MerchandiseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pasar-seni-garut-2026': {
+      id: '/pasar-seni-garut-2026'
+      path: '/pasar-seni-garut-2026'
+      fullPath: '/pasar-seni-garut-2026'
+      preLoaderRoute: typeof PasarSeniGarut2026RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produk-custom': {
+      id: '/produk-custom'
+      path: '/produk-custom'
+      fullPath: '/produk-custom'
+      preLoaderRoute: typeof ProdukCustomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sosmed-management': {
+      id: '/sosmed-management'
+      path: '/sosmed-management'
+      fullPath: '/sosmed-management'
+      preLoaderRoute: typeof SosmedManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talent': {
+      id: '/talent'
+      path: '/talent'
+      fullPath: '/talent'
+      preLoaderRoute: typeof TalentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tour-travel': {
+      id: '/tour-travel'
+      path: '/tour-travel'
+      fullPath: '/tour-travel'
+      preLoaderRoute: typeof TourTravelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tumbler-custom': {
+      id: '/tumbler-custom'
+      path: '/tumbler-custom'
+      fullPath: '/tumbler-custom'
+      preLoaderRoute: typeof TumblerCustomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-development': {
+      id: '/web-development'
+      path: '/web-development'
+      fullPath: '/web-development'
+      preLoaderRoute: typeof WebDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wedding-invitation': {
+      id: '/wedding-invitation'
+      path: '/wedding-invitation'
+      fullPath: '/wedding-invitation'
+      preLoaderRoute: typeof WeddingInvitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wedding-organizer': {
+      id: '/wedding-organizer'
+      path: '/wedding-organizer'
+      fullPath: '/wedding-organizer'
+      preLoaderRoute: typeof WeddingOrganizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/$': {
+      id: '/admin/$'
+      path: '/admin/$'
+      fullPath: '/admin/$'
+      preLoaderRoute: typeof AdminSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/backup': {
+      id: '/api/backup'
+      path: '/api/backup'
+      fullPath: '/api/backup'
+      preLoaderRoute: typeof ApiBackupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cms/': {
+      id: '/cms/'
+      path: '/cms'
+      fullPath: '/cms/'
+      preLoaderRoute: typeof CmsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cms/$': {
+      id: '/cms/$'
+      path: '/cms/$'
+      fullPath: '/cms/$'
+      preLoaderRoute: typeof CmsSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/garut-beans/$': {
+      id: '/garut-beans/$'
+      path: '/$'
+      fullPath: '/garut-beans/$'
+      preLoaderRoute: typeof GarutBeansSplatRouteImport
+      parentRoute: typeof GarutBeansRoute
+    }
+    '/ggs-hair-studio/$': {
+      id: '/ggs-hair-studio/$'
+      path: '/$'
+      fullPath: '/ggs-hair-studio/$'
+      preLoaderRoute: typeof GgsHairStudioSplatRouteImport
+      parentRoute: typeof GgsHairStudioRoute
+    }
+    '/program/pasar-seni-garut': {
+      id: '/program/pasar-seni-garut'
+      path: '/program/pasar-seni-garut'
+      fullPath: '/program/pasar-seni-garut'
+      preLoaderRoute: typeof ProgramPasarSeniGarutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tour-travel/klien': {
+      id: '/tour-travel/klien'
+      path: '/klien'
+      fullPath: '/tour-travel/klien'
+      preLoaderRoute: typeof TourTravelKlienRouteImport
+      parentRoute: typeof TourTravelRoute
+    }
+    '/year-book/event': {
+      id: '/year-book/event'
+      path: '/year-book/event'
+      fullPath: '/year-book/event'
+      preLoaderRoute: typeof YearBookEventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/year-book/geng-grup': {
+      id: '/year-book/geng-grup'
+      path: '/year-book/geng-grup'
+      fullPath: '/year-book/geng-grup'
+      preLoaderRoute: typeof YearBookGengGrupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/year-book/komunitas': {
+      id: '/year-book/komunitas'
+      path: '/year-book/komunitas'
+      fullPath: '/year-book/komunitas'
+      preLoaderRoute: typeof YearBookKomunitasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/year-book/organisasi': {
+      id: '/year-book/organisasi'
+      path: '/year-book/organisasi'
+      fullPath: '/year-book/organisasi'
+      preLoaderRoute: typeof YearBookOrganisasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/year-book/ucapan-spesial': {
+      id: '/year-book/ucapan-spesial'
+      path: '/year-book/ucapan-spesial'
+      fullPath: '/year-book/ucapan-spesial'
+      preLoaderRoute: typeof YearBookUcapanSpesialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ggs/$': {
+      id: '/api/ggs/$'
+      path: '/api/ggs/$'
+      fullPath: '/api/ggs/$'
+      preLoaderRoute: typeof ApiGgsSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/garut-beans-unlock': {
+      id: '/api/public/garut-beans-unlock'
+      path: '/api/public/garut-beans-unlock'
+      fullPath: '/api/public/garut-beans-unlock'
+      preLoaderRoute: typeof ApiPublicGarutBeansUnlockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wedding-invitation/tema/biru-taman': {
+      id: '/wedding-invitation/tema/biru-taman'
+      path: '/tema/biru-taman'
+      fullPath: '/wedding-invitation/tema/biru-taman'
+      preLoaderRoute: typeof WeddingInvitationTemaBiruTamanRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/biru-taman-tanpa-foto': {
+      id: '/wedding-invitation/tema/biru-taman-tanpa-foto'
+      path: '/tema/biru-taman-tanpa-foto'
+      fullPath: '/wedding-invitation/tema/biru-taman-tanpa-foto'
+      preLoaderRoute: typeof WeddingInvitationTemaBiruTamanTanpaFotoRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/hitam-mewah': {
+      id: '/wedding-invitation/tema/hitam-mewah'
+      path: '/tema/hitam-mewah'
+      fullPath: '/wedding-invitation/tema/hitam-mewah'
+      preLoaderRoute: typeof WeddingInvitationTemaHitamMewahRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/hitam-mewah-tanpa-foto': {
+      id: '/wedding-invitation/tema/hitam-mewah-tanpa-foto'
+      path: '/tema/hitam-mewah-tanpa-foto'
+      fullPath: '/wedding-invitation/tema/hitam-mewah-tanpa-foto'
+      preLoaderRoute: typeof WeddingInvitationTemaHitamMewahTanpaFotoRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/merah-marun': {
+      id: '/wedding-invitation/tema/merah-marun'
+      path: '/tema/merah-marun'
+      fullPath: '/wedding-invitation/tema/merah-marun'
+      preLoaderRoute: typeof WeddingInvitationTemaMerahMarunRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/merah-marun-tanpa-foto': {
+      id: '/wedding-invitation/tema/merah-marun-tanpa-foto'
+      path: '/tema/merah-marun-tanpa-foto'
+      fullPath: '/wedding-invitation/tema/merah-marun-tanpa-foto'
+      preLoaderRoute: typeof WeddingInvitationTemaMerahMarunTanpaFotoRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/mocca-hangat': {
+      id: '/wedding-invitation/tema/mocca-hangat'
+      path: '/tema/mocca-hangat'
+      fullPath: '/wedding-invitation/tema/mocca-hangat'
+      preLoaderRoute: typeof WeddingInvitationTemaMoccaHangatRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/mocca-hangat-tanpa-foto': {
+      id: '/wedding-invitation/tema/mocca-hangat-tanpa-foto'
+      path: '/tema/mocca-hangat-tanpa-foto'
+      fullPath: '/wedding-invitation/tema/mocca-hangat-tanpa-foto'
+      preLoaderRoute: typeof WeddingInvitationTemaMoccaHangatTanpaFotoRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/navy-elegan': {
+      id: '/wedding-invitation/tema/navy-elegan'
+      path: '/tema/navy-elegan'
+      fullPath: '/wedding-invitation/tema/navy-elegan'
+      preLoaderRoute: typeof WeddingInvitationTemaNavyEleganRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/navy-elegan-tanpa-foto': {
+      id: '/wedding-invitation/tema/navy-elegan-tanpa-foto'
+      path: '/tema/navy-elegan-tanpa-foto'
+      fullPath: '/wedding-invitation/tema/navy-elegan-tanpa-foto'
+      preLoaderRoute: typeof WeddingInvitationTemaNavyEleganTanpaFotoRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/peach-klasik-tanpa-foto': {
+      id: '/wedding-invitation/tema/peach-klasik-tanpa-foto'
+      path: '/tema/peach-klasik-tanpa-foto'
+      fullPath: '/wedding-invitation/tema/peach-klasik-tanpa-foto'
+      preLoaderRoute: typeof WeddingInvitationTemaPeachKlasikTanpaFotoRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/rose-dusty': {
+      id: '/wedding-invitation/tema/rose-dusty'
+      path: '/tema/rose-dusty'
+      fullPath: '/wedding-invitation/tema/rose-dusty'
+      preLoaderRoute: typeof WeddingInvitationTemaRoseDustyRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/wedding-invitation/tema/rose-dusty-tanpa-foto': {
+      id: '/wedding-invitation/tema/rose-dusty-tanpa-foto'
+      path: '/tema/rose-dusty-tanpa-foto'
+      fullPath: '/wedding-invitation/tema/rose-dusty-tanpa-foto'
+      preLoaderRoute: typeof WeddingInvitationTemaRoseDustyTanpaFotoRouteImport
+      parentRoute: typeof WeddingInvitationRoute
+    }
+    '/api/public/event-poster/$': {
+      id: '/api/public/event-poster/$'
+      path: '/api/public/event-poster/$'
+      fullPath: '/api/public/event-poster/$'
+      preLoaderRoute: typeof ApiPublicEventPosterSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface GarutBeansRouteChildren {
+  GarutBeansSplatRoute: typeof GarutBeansSplatRoute
+}
+
+const GarutBeansRouteChildren: GarutBeansRouteChildren = {
+  GarutBeansSplatRoute: GarutBeansSplatRoute,
+}
+
+const GarutBeansRouteWithChildren = GarutBeansRoute._addFileChildren(
+  GarutBeansRouteChildren,
+)
+
+interface GgsHairStudioRouteChildren {
+  GgsHairStudioSplatRoute: typeof GgsHairStudioSplatRoute
+}
+
+const GgsHairStudioRouteChildren: GgsHairStudioRouteChildren = {
+  GgsHairStudioSplatRoute: GgsHairStudioSplatRoute,
+}
+
+const GgsHairStudioRouteWithChildren = GgsHairStudioRoute._addFileChildren(
+  GgsHairStudioRouteChildren,
+)
+
+interface TourTravelRouteChildren {
+  TourTravelKlienRoute: typeof TourTravelKlienRoute
+}
+
+const TourTravelRouteChildren: TourTravelRouteChildren = {
+  TourTravelKlienRoute: TourTravelKlienRoute,
+}
+
+const TourTravelRouteWithChildren = TourTravelRoute._addFileChildren(
+  TourTravelRouteChildren,
+)
+
+interface WeddingInvitationRouteChildren {
+  WeddingInvitationTemaBiruTamanRoute: typeof WeddingInvitationTemaBiruTamanRoute
+  WeddingInvitationTemaBiruTamanTanpaFotoRoute: typeof WeddingInvitationTemaBiruTamanTanpaFotoRoute
+  WeddingInvitationTemaHitamMewahRoute: typeof WeddingInvitationTemaHitamMewahRoute
+  WeddingInvitationTemaHitamMewahTanpaFotoRoute: typeof WeddingInvitationTemaHitamMewahTanpaFotoRoute
+  WeddingInvitationTemaMerahMarunRoute: typeof WeddingInvitationTemaMerahMarunRoute
+  WeddingInvitationTemaMerahMarunTanpaFotoRoute: typeof WeddingInvitationTemaMerahMarunTanpaFotoRoute
+  WeddingInvitationTemaMoccaHangatRoute: typeof WeddingInvitationTemaMoccaHangatRoute
+  WeddingInvitationTemaMoccaHangatTanpaFotoRoute: typeof WeddingInvitationTemaMoccaHangatTanpaFotoRoute
+  WeddingInvitationTemaNavyEleganRoute: typeof WeddingInvitationTemaNavyEleganRoute
+  WeddingInvitationTemaNavyEleganTanpaFotoRoute: typeof WeddingInvitationTemaNavyEleganTanpaFotoRoute
+  WeddingInvitationTemaPeachKlasikTanpaFotoRoute: typeof WeddingInvitationTemaPeachKlasikTanpaFotoRoute
+  WeddingInvitationTemaRoseDustyRoute: typeof WeddingInvitationTemaRoseDustyRoute
+  WeddingInvitationTemaRoseDustyTanpaFotoRoute: typeof WeddingInvitationTemaRoseDustyTanpaFotoRoute
+}
+
+const WeddingInvitationRouteChildren: WeddingInvitationRouteChildren = {
+  WeddingInvitationTemaBiruTamanRoute: WeddingInvitationTemaBiruTamanRoute,
+  WeddingInvitationTemaBiruTamanTanpaFotoRoute:
+    WeddingInvitationTemaBiruTamanTanpaFotoRoute,
+  WeddingInvitationTemaHitamMewahRoute: WeddingInvitationTemaHitamMewahRoute,
+  WeddingInvitationTemaHitamMewahTanpaFotoRoute:
+    WeddingInvitationTemaHitamMewahTanpaFotoRoute,
+  WeddingInvitationTemaMerahMarunRoute: WeddingInvitationTemaMerahMarunRoute,
+  WeddingInvitationTemaMerahMarunTanpaFotoRoute:
+    WeddingInvitationTemaMerahMarunTanpaFotoRoute,
+  WeddingInvitationTemaMoccaHangatRoute: WeddingInvitationTemaMoccaHangatRoute,
+  WeddingInvitationTemaMoccaHangatTanpaFotoRoute:
+    WeddingInvitationTemaMoccaHangatTanpaFotoRoute,
+  WeddingInvitationTemaNavyEleganRoute: WeddingInvitationTemaNavyEleganRoute,
+  WeddingInvitationTemaNavyEleganTanpaFotoRoute:
+    WeddingInvitationTemaNavyEleganTanpaFotoRoute,
+  WeddingInvitationTemaPeachKlasikTanpaFotoRoute:
+    WeddingInvitationTemaPeachKlasikTanpaFotoRoute,
+  WeddingInvitationTemaRoseDustyRoute: WeddingInvitationTemaRoseDustyRoute,
+  WeddingInvitationTemaRoseDustyTanpaFotoRoute:
+    WeddingInvitationTemaRoseDustyTanpaFotoRoute,
+}
+
+const WeddingInvitationRouteWithChildren =
+  WeddingInvitationRoute._addFileChildren(WeddingInvitationRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
+  BackupRoute: BackupRoute,
+  BusinessSystemRoute: BusinessSystemRoute,
+  ClientAccessRoute: ClientAccessRoute,
+  CustomGarutRoute: CustomGarutRoute,
+  DesignCreativeRoute: DesignCreativeRoute,
+  GarutBeansRoute: GarutBeansRouteWithChildren,
+  GgsHairStudioRoute: GgsHairStudioRouteWithChildren,
+  LombaRoute: LombaRoute,
+  MerchandiseRoute: MerchandiseRoute,
+  PasarSeniGarut2026Route: PasarSeniGarut2026Route,
+  ProdukCustomRoute: ProdukCustomRoute,
+  SosmedManagementRoute: SosmedManagementRoute,
+  TalentRoute: TalentRoute,
+  TeamRoute: TeamRoute,
+  TourTravelRoute: TourTravelRouteWithChildren,
+  TumblerCustomRoute: TumblerCustomRoute,
+  WebDevelopmentRoute: WebDevelopmentRoute,
+  WeddingInvitationRoute: WeddingInvitationRouteWithChildren,
+  WeddingOrganizerRoute: WeddingOrganizerRoute,
+  AdminSplatRoute: AdminSplatRoute,
+  ApiSplatRoute: ApiSplatRoute,
+  ApiBackupRoute: ApiBackupRoute,
+  CmsSplatRoute: CmsSplatRoute,
+  ProgramPasarSeniGarutRoute: ProgramPasarSeniGarutRoute,
+  YearBookEventRoute: YearBookEventRoute,
+  YearBookGengGrupRoute: YearBookGengGrupRoute,
+  YearBookKomunitasRoute: YearBookKomunitasRoute,
+  YearBookOrganisasiRoute: YearBookOrganisasiRoute,
+  YearBookUcapanSpesialRoute: YearBookUcapanSpesialRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  CmsIndexRoute: CmsIndexRoute,
+  ApiGgsSplatRoute: ApiGgsSplatRoute,
+  ApiPublicGarutBeansUnlockRoute: ApiPublicGarutBeansUnlockRoute,
+  ApiPublicEventPosterSplatRoute: ApiPublicEventPosterSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

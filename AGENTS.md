@@ -28,3 +28,16 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+- Client packages persist a selling-total snapshot and facility text, computed server-side from selected team rows; public code lookup returns only client-facing fields through a restricted database function; why: markup and vendor prices must remain internal and quotes must not drift after edits.
+- Team base-price simulations and saved quotes share browser-safe row-aware math for participant, crew-day, bus-day, and MC-formation quantities; why: buses, MC and tour leaders must never inherit participant multipliers, and saved client totals must match the worksheet.
+- Package-wide room allocation derives participant totals through a shared tested helper and is separate from hotel offer notes; why: general travel dates must not overwrite an individual hotel's availability.
+- Public community applications and brand partnership proposals (the "Ajukan Kerja Sama" form on `/program`) must pass database-side field validation; site settings are admin-only, and public ticket reads require both an active ticket and an active parent event; why: direct Data API requests must not bypass form validation or reveal unpublished records.
+- CMS admin is granted only by the `on_auth_user_confirmed_grant_admin` trigger (verified email in `admin_allowlist`) or an existing admin; login takes email or admin alias (`src/apps/cms/lib/admin-login.ts`); why: migrated admins get new auth IDs and must prove email ownership.
+- Media pointers under `src/assets/` must be this project's own storage (re-upload via `lovable-assets create`); why: foreign pointers break once published.
+- tsconfig strict extras (noUncheckedIndexedAccess, exactOptionalPropertyTypes, etc.) are off; why: the imported code was written without them.
+- Some subdirectories have their own `AGENTS.md` (`src/apps/`, `scripts/ggs-hair-studio/`); read the nearest one before changing files there; why: those rules are scoped to that folder.
+- Migrated from yuhiiii1212/remix-of-…-nemfo-website-migration-5 (same TanStack Start stack, copied as-is); schema of record is `drizzle/migrations/0000_nempo_baseline.sql` (rebuilt from `database/nempo-database.sql`, `docs/schema-baseline/` and the old generated types, built-in rows seeded inside it); later migrations only add/change; buckets come from the storage tool; anon policies never call `has_role`; why: the baseline cannot re-run and anon cannot run `has_role`.
+- Team workspace tables (`team_*`) are open to active team members via `is_team_member()`; `profiles`, `team_members`, `team_access_roles` are managed by admins/managers via `is_team_manager()`; why: the original policies were not in the source repo, so access follows what the workspace screen shows.
+- Rules for code under `src/` live in `src/AGENTS.md`; read it before changing files there; why: keeps this file within its size budget.

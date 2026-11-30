@@ -1,0 +1,1 @@
+- Layout patches (footer quick access) live in the rebuild scripts; why: rebuilds keep the tidy layout.

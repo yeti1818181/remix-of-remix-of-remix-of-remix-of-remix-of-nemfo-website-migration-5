@@ -1,11 +1,11 @@
 {
-  "asset_id": "f44f1474-483d-4d4b-a021-d2ded6040e4a",
-  "content_type": "video/mp4",
-  "created_at": "2026-11-28T20:09:58Z",
+  "version": 1,
+  "asset_id": "61669de9-0316-4bf5-a856-f09a18a7f093",
+  "project_id": "f106a014-ab81-444c-89fe-c871b4e47f61",
+  "url": "/__l5e/assets-v1/61669de9-0316-4bf5-a856-f09a18a7f093/nail-art-teteh-motor.mp4",
+  "r2_key": "a/v1/f106a014-ab81-444c-89fe-c871b4e47f61/61669de9-0316-4bf5-a856-f09a18a7f093/nail-art-teteh-motor.mp4",
   "original_filename": "nail-art-teteh-motor.mp4",
-  "project_id": "0290b503-955a-4275-9e67-c42c2205ccc2",
-  "r2_key": "a/v1/0290b503-955a-4275-9e67-c42c2205ccc2/f44f1474-483d-4d4b-a021-d2ded6040e4a/nail-art-teteh-motor.mp4",
   "size": 1505939,
-  "url": "/__l5e/assets-v1/f44f1474-483d-4d4b-a021-d2ded6040e4a/nail-art-teteh-motor.mp4",
-  "version": 1
+  "content_type": "video/mp4",
+  "created_at": "2026-11-30T09:00:46Z"
 }

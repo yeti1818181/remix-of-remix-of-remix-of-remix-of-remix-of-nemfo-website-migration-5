@@ -7,9 +7,6 @@ import type { ClientPackage } from './client-package';
 export const openTravelPlan = createServerFn({ method: "POST" })
   .inputValidator((data: { code: string }) => z.object({ code: z.string().max(40) }).parse(data))
   .handler(async ({ data }) => {
-    const { findTravelPlan } = await import("./travel-plan-access.server");
-    const plan = findTravelPlan(data.code);
-    if (plan) return { plan, clientPackage: null as ClientPackage | null };
     const { createClient } = await import('@supabase/supabase-js');
     const url = process.env['SUPABASE_URL'];
     const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
@@ -24,8 +21,12 @@ export const openTravelPlan = createServerFn({ method: "POST" })
     if (error) throw new Error('Paket belum dapat dibuka.');
     const saved = packages?.[0];
     const clientPackage: ClientPackage | null = saved ? { id: saved.id, name: saved.name, client: saved.client, pax: saved.pax, total: Number(saved.total), facilities: saved.facilities, options: (saved.options ?? []) as ClientPackage['options'] } : null;
-    if (!clientPackage) await new Promise(r => setTimeout(r, 500));
-    return { plan: null, clientPackage };
+    if (clientPackage) return { plan: null, clientPackage };
+    const { findTravelPlan } = await import("./travel-plan-access.server");
+    const plan = findTravelPlan(data.code);
+    if (plan) return { plan, clientPackage: null as ClientPackage | null };
+    await new Promise(r => setTimeout(r, 500));
+    return { plan: null, clientPackage: null as ClientPackage | null };
   });
 
 /** Team calculator data: client plans with costs, only for signed-in active team members. */

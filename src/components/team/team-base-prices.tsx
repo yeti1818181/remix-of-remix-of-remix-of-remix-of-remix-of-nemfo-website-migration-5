@@ -32,7 +32,7 @@ export default function TeamBasePrices() {
   const qc = useQueryClient();
   const [personalRoomsInput, setPersonalRoomsInput] = useState('6');
   const [sharingInput, setSharingInput] = useState('144');
-  const [markupInput, setMarkupInput] = useState('10');
+  const [markupInput, setMarkupInput] = useState('20');
   const [tlPeopleInput, setTlPeopleInput] = useState(String(TEAM_CREW_DEFAULT.people));
   const [tlDaysInput, setTlDaysInput] = useState(String(TEAM_CREW_DEFAULT.days));
   const [busInput, setBusInput] = useState(String(TEAM_BUS_DEFAULT.buses));

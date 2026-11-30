@@ -20,9 +20,15 @@ export const openTravelPlan = createServerFn({ method: "POST" })
     const { data: packages, error } = await client.rpc('open_team_client_package', { code: data.code.trim() });
     if (error) throw new Error('Paket belum dapat dibuka.');
     const saved = packages?.[0];
-    const clientPackage: ClientPackage | null = saved ? { id: saved.id, name: saved.name, client: saved.client, pax: saved.pax, total: Number(saved.total), facilities: saved.facilities, options: (saved.options ?? []) as ClientPackage['options'] } : null;
+    let clientPackage: ClientPackage | null = saved ? { id: saved.id, name: saved.name, client: saved.client, pax: saved.pax, total: Number(saved.total), facilities: saved.facilities, options: (saved.options ?? []) as ClientPackage['options'] } : null;
     const { findTravelPlan } = await import("./travel-plan-access.server");
     const plan = findTravelPlan(data.code);
+    if (plan && !clientPackage) {
+      // Preserve the last approved hotel offers when a remix has no saved rows.
+      // Never write seed data during a public read or overwrite saved offers.
+      const { clientHotelRecovery } = await import('./client-hotel-recovery.server');
+      clientPackage = clientHotelRecovery;
+    }
     if (!plan && !clientPackage) await new Promise(r => setTimeout(r, 500));
     return { plan, clientPackage };
   });

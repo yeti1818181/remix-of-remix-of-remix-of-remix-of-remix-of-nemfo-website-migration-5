@@ -41,3 +41,5 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [x] Masukkan 3 pilihan hotel sesuai lembar kerja ke halaman klien (kode Elnusa) supaya bisa direvisi nanti.
 - [x] Pertahankan isi lengkap halaman klien Elnusa dan hanya ganti bagian kartu penawaran harga dengan 3 pilihan hotel dari lembar kerja.
 - [x] Rapikan fasilitas pada kartu penawaran dan tampilkan penjelasan bonus tanpa mengubah harga atau bagian halaman lain.
+- [x] Pulihkan 36 harga dan tiga paket hotel dari foto/revisi terakhir yang disetujui; salinan JSON/SQL ikut proyek, tersedia untuk pengelola, dan kartu klien diuji dengan kode 171819. Ini rekonstruksi, bukan cadangan database lama.
+- [x] Periksa penyebab kartu klien kembali ke paket lama: data paket kosong setelah remix memicu penawaran bawaan.

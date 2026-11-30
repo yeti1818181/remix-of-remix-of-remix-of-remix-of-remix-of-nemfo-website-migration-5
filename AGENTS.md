@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Owner-approved worksheet recovery lives in database JSON/SQL, restored explicitly with insert-only matching; client-only hotel offers have a server-only read fallback when a remix has no saved package; why: recovery travels with code without exposing internal prices, seeding on page load, or overwriting newer quotes.
 - Travel offer cards share the plan's bonus renderer and hotel facility summaries use saved option facilities; why: offers stay consistent without inventing included services.
 - Worksheet backups use database statement triggers and a bounded snapshot ring; manager-only authenticated functions download validated portable files and restore by atomic upsert, while worksheet multipliers persist in shared settings; why: all write paths are covered, internal data stays private, and remix recovery never deletes newer items.
 - Client packages persist a selling-total snapshot and facility text, computed server-side from selected team rows; public code lookup returns only client-facing fields through a restricted database function; why: markup and vendor prices must remain internal and quotes must not drift after edits.

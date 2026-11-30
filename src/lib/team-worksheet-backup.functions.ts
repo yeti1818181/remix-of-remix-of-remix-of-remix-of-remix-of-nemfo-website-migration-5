@@ -38,3 +38,13 @@ export const restoreWorksheetBackup = createServerFn({ method: 'POST' })
     if (error) throw new Error('Pemulihan gagal. Data sebelumnya tetap utuh; periksa hak pengelola dan isi cadangan.');
     return { prices: document.prices.length, packages: document.packages.length };
   });
+
+/** Explicit access to the approved portable recovery file; never seeds on page load. */
+export const readBundledWorksheetRecovery = createServerFn({ method: 'GET' })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: manager, error } = await context.supabase.rpc('is_team_manager');
+    if (error || !manager) throw new Error('Pengelola tim diperlukan.');
+    const { default: snapshot } = await import('../../database/team-worksheet-recovery.json');
+    return parseWorksheetBackup(JSON.stringify(snapshot));
+  });

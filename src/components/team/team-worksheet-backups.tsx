@@ -3,13 +3,14 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Download, History, LoaderCircle, RotateCcw, ShieldCheck, Upload, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { downloadWorksheetBackup, listWorksheetBackups, restoreWorksheetBackup } from '@/lib/team-worksheet-backup.functions';
+import { downloadWorksheetBackup, listWorksheetBackups, restoreWorksheetBackup, readBundledWorksheetRecovery } from '@/lib/team-worksheet-backup.functions';
 import { parseWorksheetBackup, WORKSHEET_BACKUP_LIMIT, type WorksheetBackup } from '@/lib/team-worksheet-backup';
 
 export default function TeamWorksheetBackups({ saving }: { saving: boolean }) {
   const list = useServerFn(listWorksheetBackups);
   const download = useServerFn(downloadWorksheetBackup);
   const restore = useServerFn(restoreWorksheetBackup);
+  const bundledRecovery = useServerFn(readBundledWorksheetRecovery);
   const qc = useQueryClient();
   const input = useRef<HTMLInputElement>(null);
   const [expanded, setExpanded] = useState(false);
@@ -36,6 +37,12 @@ export default function TeamWorksheetBackups({ saving }: { saving: boolean }) {
     setBusy(true);
     try { setPending(await download({ data: { id } })); }
     catch (error) { notify(error instanceof Error ? error.message : 'Cadangan belum dapat dibaca.', true); }
+    finally { setBusy(false); }
+  }
+  async function previewBundledRecovery() {
+    setBusy(true);
+    try { setPending(await bundledRecovery()); }
+    catch (error) { notify(error instanceof Error ? error.message : 'Salinan belum dapat dibaca.', true); }
     finally { setBusy(false); }
   }
   async function chooseFile(file: File | undefined) {
@@ -68,6 +75,7 @@ export default function TeamWorksheetBackups({ saving }: { saving: boolean }) {
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" size="sm" disabled={busy || saving} onClick={() => getBackup()}><Download />Unduh cadangan</Button>
         <Button variant="outline" size="sm" disabled={busy || saving} onClick={() => input.current?.click()}><Upload />Pulihkan berkas</Button>
+        <Button variant="outline" size="sm" disabled={busy || saving} onClick={previewBundledRecovery}><RotateCcw />Salinan tersimpan di proyek</Button>
         <Button variant="ghost" size="icon" aria-label="Riwayat cadangan" title="Riwayat cadangan" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}><History /></Button>
       </div>
     </div>

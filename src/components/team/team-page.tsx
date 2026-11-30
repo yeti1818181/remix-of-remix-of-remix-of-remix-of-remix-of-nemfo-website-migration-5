@@ -7,9 +7,8 @@ import { teamLoginAddress } from '@/lib/team-login';
 import { ADMIN_ID_ALIASES } from '@/apps/cms/lib/admin-login';
 import TeamWorkspaceView from './team-workspace-view';
 import { refreshTeamSession, useTeamSession } from '@/lib/team-session';
-import { useEffect } from 'react';
 import { useServerFn } from '@tanstack/react-start';
-import { createFirstTeamAccount, teamSetupOpen } from '@/lib/team-bootstrap.functions';
+import { ensureConfiguredTeamAccount } from '@/lib/team-bootstrap.functions';
 
 export default function TeamPage() {
   const { ready, member } = useTeamSession();
@@ -18,32 +17,14 @@ export default function TeamPage() {
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [setupOpen, setSetupOpen] = useState(false);
-  const checkSetup = useServerFn(teamSetupOpen);
-  const createFirst = useServerFn(createFirstTeamAccount);
-  useEffect(() => { checkSetup().then(r => setSetupOpen(r.open)).catch(() => {}); }, [checkSetup]);
-
-  async function setupFirst(event: React.FormEvent) {
-    event.preventDefault();
-    if (password.length < 8) { setError('Password minimal 8 karakter.'); return; }
-    setBusy(true); setError('');
-    try {
-      const result = await createFirst({ data: { password } });
-      if (!result.ok) throw new Error(result.error);
-      const { error: authError } = await supabase.auth.signInWithPassword({ email: teamLoginAddress('nempoteam'), password });
-      if (authError) throw new Error('Akun dibuat, tapi belum bisa masuk. Coba masuk lagi.');
-      setSetupOpen(false); setPassword('');
-      await refreshTeamSession();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Akun belum bisa dibuat.');
-    } finally { setBusy(false); }
-  }
+  const ensureAccount = useServerFn(ensureConfiguredTeamAccount);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError('');
     try {
+      if (password.length >= 8 && password.length <= 72) await ensureAccount({ data: { password } });
       const { error: authError } = await supabase.auth.signInWithPassword({ email: teamLoginAddress('nempoteam'), password });
       if (authError) {
         const adminEmail = ADMIN_ID_ALIASES['nempoadmin'];
@@ -99,12 +80,7 @@ export default function TeamPage() {
         <TeamWorkspaceView />
         <Button variant="outline" disabled={busy} onClick={signOut} className="mt-6 h-12"><LogOut />Keluar</Button>
         {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
-      </> : setupOpen ? <form onSubmit={setupFirst} className="space-y-5">
-        <p className="rounded-md border border-border bg-secondary px-3 py-3 text-sm">Belum ada akun tim. Buat akun pertama dengan ID <b>nempoteam</b>.</p>
-        <div><label htmlFor="team-new-password" className="mb-2 block text-sm font-semibold">Password baru untuk nempoteam</label><input id="team-new-password" className="team-input" type={visible ? 'text' : 'password'} autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} required minLength={8} placeholder="Minimal 8 karakter" /></div>
-        {error && <p role="alert" className="rounded-md border border-destructive/25 bg-destructive/5 px-3 py-3 text-sm text-destructive">{error}</p>}
-        <Button type="submit" disabled={busy} className="h-12 w-full">{busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}Buat akun tim pertama</Button>
-      </form> : <form onSubmit={submit} className="space-y-5">
+      </> : <form onSubmit={submit} className="space-y-5">
         <div><label htmlFor="team-password" className="mb-2 block text-sm font-semibold">Password</label><div className="relative"><input id="team-password" className="team-input pr-12" type={visible ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required placeholder="Masukkan password" /><Button type="button" variant="ghost" size="icon" title={visible ? 'Sembunyikan password' : 'Tampilkan password'} aria-label={visible ? 'Sembunyikan password' : 'Tampilkan password'} onClick={() => setVisible(value => !value)} className="absolute right-2 top-2 text-muted-foreground">{visible ? <EyeOff /> : <Eye />}</Button></div></div>
         {error && <p role="alert" className="rounded-md border border-destructive/25 bg-destructive/5 px-3 py-3 text-sm text-destructive">{error}</p>}
         <Button type="submit" disabled={busy} className="h-12 w-full justify-between px-4">{busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}<span>{busy ? 'Sedang masuk…' : 'Masuk ruang kerja'}</span><ArrowRight /></Button>

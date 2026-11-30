@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Password-only team login may provision only the fixed shared identity after constant-time verification of a server-held secret and an error-checked empty-membership query, with manager access only; why: remix login remains simple without public signup, embedded credentials, or CMS escalation.
 - Owner-approved worksheet recovery lives in database JSON/SQL, restored explicitly with insert-only matching; client-only hotel offers have a server-only read fallback when a remix has no saved package; why: recovery travels with code without exposing internal prices, seeding on page load, or overwriting newer quotes.
 - Travel offer cards share the plan's bonus renderer and hotel facility summaries use saved option facilities; why: offers stay consistent without inventing included services.
 - Worksheet backups use database statement triggers and a bounded snapshot ring; manager-only authenticated functions download validated portable files and restore by atomic upsert, while worksheet multipliers persist in shared settings; why: all write paths are covered, internal data stays private, and remix recovery never deletes newer items.

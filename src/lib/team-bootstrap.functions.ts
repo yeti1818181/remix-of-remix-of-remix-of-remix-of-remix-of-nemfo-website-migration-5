@@ -4,24 +4,33 @@ import { teamLoginAddress } from './team-login';
 
 const FIRST_TEAM_ID = 'nempoteam';
 
-/** Whether the one-time first team account can still be created (no team member exists yet). */
-export const teamSetupOpen = createServerFn({ method: 'GET' }).handler(async () => {
-  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  const { count } = await supabaseAdmin.from('team_members').select('user_id', { count: 'exact', head: true });
-  return { open: (count ?? 0) === 0, teamId: FIRST_TEAM_ID };
-});
-
-/** Creates the first shared team account as manager; refuses once any team member exists. */
-export const createFirstTeamAccount = createServerFn({ method: 'POST' })
+/** Restore only the configured shared account; never let visitors choose its password. */
+export const ensureConfiguredTeamAccount = createServerFn({ method: 'POST' })
   .inputValidator((d) => z.object({ password: z.string().min(8).max(72) }).parse(d))
   .handler(async ({ data }) => {
+    const configuredPassword = process.env['NEMPO_TEAM_BOOTSTRAP_PASSWORD'];
+    if (!configuredPassword) return { ok: false };
+    const encoder = new TextEncoder();
+    const [expected, supplied] = await Promise.all([
+      crypto.subtle.digest('SHA-256', encoder.encode(configuredPassword)),
+      crypto.subtle.digest('SHA-256', encoder.encode(data.password)),
+    ]);
+    const a = new Uint8Array(expected);
+    const b = new Uint8Array(supplied);
+    let difference = 0;
+    for (let index = 0; index < a.length; index++) difference |= (a[index] ?? 0) ^ (b[index] ?? 0);
+    if (difference !== 0) return { ok: false };
+
+    // The server-held credential authorizes provisioning this one identity, not CMS admin.
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    const { count } = await supabaseAdmin.from('team_members').select('user_id', { count: 'exact', head: true });
-    if ((count ?? 0) > 0) return { ok: false, error: 'Akun tim pertama sudah dibuat.' };
+    const { count, error: countError } = await supabaseAdmin.from('team_members').select('user_id', { count: 'exact', head: true });
+    if (countError || count === null) throw new Error('Login belum tersedia. Silakan coba lagi.');
+    if (count > 0) return { ok: true };
     const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
       email: teamLoginAddress(FIRST_TEAM_ID), password: data.password, email_confirm: true,
     });
-    if (error || !created.user) { console.error(error); return { ok: false, error: 'Akun belum bisa dibuat. Coba lagi.' }; }
+    // Existing identities are never reset or overwritten, including concurrent requests.
+    if (error || !created.user) return { ok: false };
     const id = created.user.id;
     const steps = [
       await supabaseAdmin.from('profiles').upsert({ id, username: FIRST_TEAM_ID, display_name: 'Nempo Team' }),
@@ -29,6 +38,6 @@ export const createFirstTeamAccount = createServerFn({ method: 'POST' })
       await supabaseAdmin.from('team_access_roles').upsert({ user_id: id, role: 'manager' }),
     ];
     const failed = steps.find((s) => s.error);
-    if (failed) { console.error(failed.error); return { ok: false, error: 'Akun dibuat sebagian. Coba lagi.' }; }
-    return { ok: true, error: '' };
+    if (failed) throw new Error('Akses tim belum tersedia. Silakan coba lagi.');
+    return { ok: true };
   });

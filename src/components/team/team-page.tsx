@@ -14,7 +14,6 @@ import { createFirstTeamAccount, teamSetupOpen } from '@/lib/team-bootstrap.func
 export default function TeamPage() {
   const { ready, member } = useTeamSession();
   const router = useRouter();
-  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -45,16 +44,19 @@ export default function TeamPage() {
     setBusy(true);
     setError('');
     try {
-      const adminEmail = ADMIN_ID_ALIASES[username.trim().toLowerCase()];
-      if (adminEmail) {
-        const { error: adminError } = await supabase.auth.signInWithPassword({ email: adminEmail, password });
-        if (adminError) throw new Error('ID atau password salah. Silakan coba lagi.');
-        setPassword('');
-        window.location.assign('/admin');
-        return;
+      const { error: authError } = await supabase.auth.signInWithPassword({ email: teamLoginAddress('nempoteam'), password });
+      if (authError) {
+        const adminEmail = ADMIN_ID_ALIASES['nempoadmin'];
+        if (adminEmail) {
+          const { error: adminError } = await supabase.auth.signInWithPassword({ email: adminEmail, password });
+          if (!adminError) {
+            setPassword('');
+            window.location.assign('/admin');
+            return;
+          }
+        }
+        throw new Error('Password salah. Silakan coba lagi.');
       }
-      const { error: authError } = await supabase.auth.signInWithPassword({ email: teamLoginAddress(username), password });
-      if (authError) throw new Error('ID atau password salah. Silakan coba lagi.');
       await refreshTeamSession();
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error('Sesi masuk tidak tersedia. Silakan coba lagi.');
@@ -103,7 +105,6 @@ export default function TeamPage() {
         {error && <p role="alert" className="rounded-md border border-destructive/25 bg-destructive/5 px-3 py-3 text-sm text-destructive">{error}</p>}
         <Button type="submit" disabled={busy} className="h-12 w-full">{busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}Buat akun tim pertama</Button>
       </form> : <form onSubmit={submit} className="space-y-5">
-        <label className="block"><span className="mb-2 block text-sm font-semibold">ID admin atau ID tim</span><input className="team-input" autoComplete="username" autoCapitalize="none" spellCheck={false} value={username} onChange={event => setUsername(event.target.value)} required /></label>
         <div><label htmlFor="team-password" className="mb-2 block text-sm font-semibold">Password</label><div className="relative"><input id="team-password" className="team-input pr-12" type={visible ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required placeholder="Masukkan password" /><Button type="button" variant="ghost" size="icon" title={visible ? 'Sembunyikan password' : 'Tampilkan password'} aria-label={visible ? 'Sembunyikan password' : 'Tampilkan password'} onClick={() => setVisible(value => !value)} className="absolute right-2 top-2 text-muted-foreground">{visible ? <EyeOff /> : <Eye />}</Button></div></div>
         {error && <p role="alert" className="rounded-md border border-destructive/25 bg-destructive/5 px-3 py-3 text-sm text-destructive">{error}</p>}
         <Button type="submit" disabled={busy} className="h-12 w-full justify-between px-4">{busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}<span>{busy ? 'Sedang masuk…' : 'Masuk ruang kerja'}</span><ArrowRight /></Button>

@@ -47,6 +47,7 @@ export default function TeamBasePrices() {
   const [editPrice, setEditPrice] = useState('');
   const [editUnit, setEditUnit] = useState('');
   const [editNotes, setEditNotes] = useState('');
+  const [hotelTab, setHotelTab] = useState<'sabda' | 'dariza'>('sabda');
   const [settingsReady, setSettingsReady] = useState(false);
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [settingsError, setSettingsError] = useState(false);
@@ -77,6 +78,8 @@ export default function TeamBasePrices() {
   });
 
   const rows = query.data ?? [];
+  const otherHotel = hotelTab === 'sabda' ? 'danau dariza' : 'sabda alam';
+  const tabRows = rows.filter((r) => !r.category.toLowerCase().includes(otherHotel));
   const entertainmentRows = rows.filter((r) => isEntertainmentItem(r.category, r.item));
   const decorationRows = rows.filter((r) => !isEntertainmentItem(r.category, r.item) && isDecorationItem(r.category, r.item));
 
@@ -454,6 +457,17 @@ export default function TeamBasePrices() {
       )}
 
       {!query.isLoading && !query.isError && rows.length > 0 && (
+        <div role="tablist" aria-label="Pilihan hotel" className="mt-4 flex flex-wrap gap-2">
+          {([['sabda', 'Sabda Alam'], ['dariza', 'Danau Dariza']] as const).map(([key, label]) => (
+            <button key={key} type="button" role="tab" aria-selected={hotelTab === key} onClick={() => setHotelTab(key)}
+              className={`rounded-full border px-4 py-1.5 text-sm font-semibold ${hotelTab === key ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground'}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {!query.isLoading && !query.isError && rows.length > 0 && (
         <div role="region" aria-label="Tabel harga dasar" tabIndex={0} className="mt-4 max-w-full overflow-x-auto rounded-lg border border-border bg-card">
           <table className="w-full min-w-[1100px] border-collapse text-left text-sm">
             <thead>
@@ -469,7 +483,7 @@ export default function TeamBasePrices() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {rows.map((row) => {
+              {tabRows.map((row) => {
                 const showDetails = row.details && row.details.toLowerCase() !== row.item.toLowerCase();
                 const isEditing = editingId === row.id;
                 const isSelected = activeSet.has(row.id);
@@ -585,7 +599,7 @@ export default function TeamBasePrices() {
           </table>
         </div>
       )}
-      {!query.isLoading && !query.isError && rows.length > 0 && <TeamPackageEditor rows={rows.filter(row => activeSet.has(row.id))} pax={pax} crew={crew} mc={mc} bus={bus} markup={markupPercent} />}
+      {!query.isLoading && !query.isError && rows.length > 0 && <TeamPackageEditor rows={tabRows.filter(row => activeSet.has(row.id))} pax={pax} crew={crew} mc={mc} bus={bus} markup={markupPercent} />}
     </section>
   );
 }

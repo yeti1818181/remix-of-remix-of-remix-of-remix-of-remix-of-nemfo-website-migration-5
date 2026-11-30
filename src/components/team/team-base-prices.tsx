@@ -5,6 +5,8 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import TeamPackageEditor from './team-package-editor';
+import TeamWorksheetBackups from './team-worksheet-backups';
+import { worksheetSettingsSchema } from '@/lib/team-worksheet-backup';
 import { applyMarkup, basePriceMultiplierLabel, basePriceRowSubtotal, busCount, crewCount, isDecorationItem, isEntertainmentItem, isMcItem, isPerBusPerDayUnit, mcPeople, packageParticipantCount, selectedBasePriceTotal, teamCurrency, TEAM_BUS_DEFAULT, TEAM_CREW_DEFAULT, TEAM_MC_FORMATIONS } from '@/lib/team-workspace';
 
 type BasePriceRow = {
@@ -45,6 +47,21 @@ export default function TeamBasePrices() {
   const [editPrice, setEditPrice] = useState('');
   const [editUnit, setEditUnit] = useState('');
   const [editNotes, setEditNotes] = useState('');
+  const [settingsReady, setSettingsReady] = useState(false);
+  const [settingsSaving, setSettingsSaving] = useState(false);
+  const [settingsError, setSettingsError] = useState(false);
+  const [retrySettings, setRetrySettings] = useState(0);
+  const savedSettings = useRef('');
+  const loadedSettings = useRef('');
+  const settings = useQuery({
+    queryKey: ['team', 'worksheet-settings'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('team_worksheet_settings').select('data, updated_at').eq('id', 'shared').maybeSingle();
+      if (error) throw error;
+      return data ?? { data: {}, updated_at: 'initial' };
+    },
+    refetchOnWindowFocus: false,
+  });
 
   const query = useQuery({
     queryKey: ['team', 'team_base_prices'],
@@ -82,6 +99,43 @@ export default function TeamBasePrices() {
       return next;
     });
   }, [query.data]);
+
+  useEffect(() => {
+    if (!settings.data || !query.data || loadedSettings.current === settings.data.updated_at) return;
+    const result = worksheetSettingsSchema.safeParse(settings.data.data);
+    if (!result.success) { setSettingsError(true); return; }
+    const value = result.data;
+    loadedSettings.current = settings.data.updated_at;
+    if (value.personalRooms !== undefined) setPersonalRoomsInput(value.personalRooms);
+    if (value.sharing !== undefined) setSharingInput(value.sharing);
+    if (value.markup !== undefined) setMarkupInput(value.markup);
+    if (value.tlPeople !== undefined) setTlPeopleInput(value.tlPeople);
+    if (value.tlDays !== undefined) setTlDaysInput(value.tlDays);
+    if (value.buses !== undefined) setBusInput(value.buses);
+    if (value.busDays !== undefined) setBusDaysInput(value.busDays);
+    if (value.mcMen !== undefined) setMcMenInput(value.mcMen);
+    if (value.mcWomen !== undefined) setMcWomenInput(value.mcWomen);
+    if (value.selectedIds) setSelectedIds(new Set(value.selectedIds.filter(id => query.data?.some(row => row.id === id))));
+    savedSettings.current = JSON.stringify(value);
+    setSettingsReady(true);
+  }, [settings.data, query.data]);
+
+  const settingsText = JSON.stringify({ personalRooms: personalRoomsInput, sharing: sharingInput, markup: markupInput, tlPeople: tlPeopleInput, tlDays: tlDaysInput, buses: busInput, busDays: busDaysInput, mcMen: mcMenInput, mcWomen: mcWomenInput, selectedIds: [...(selectedIds ?? [])].sort() });
+  useEffect(() => {
+    if (!settingsReady || selectedIds === null || settingsText === savedSettings.current) return;
+    const result = worksheetSettingsSchema.safeParse(JSON.parse(settingsText));
+    if (!result.success) { setSettingsError(true); return; }
+    setSettingsSaving(true);
+    let active = true;
+    const timer = setTimeout(async () => {
+      const { error } = await supabase.from('team_worksheet_settings').upsert({ id: 'shared', data: result.data, updated_at: new Date().toISOString() });
+      if (!active) return;
+      if (!error) savedSettings.current = settingsText;
+      setSettingsError(Boolean(error)); setSettingsSaving(false);
+      if (!error) await qc.invalidateQueries({ queryKey: ['team', 'worksheet-backups'] });
+    }, 800);
+    return () => { active = false; clearTimeout(timer); };
+  }, [settingsText, settingsReady, selectedIds, retrySettings, qc]);
 
   const activeSet = selectedIds ?? new Set<string>();
   const pax = packageParticipantCount(Number(personalRoomsInput), Number(sharingInput));
@@ -207,6 +261,12 @@ export default function TeamBasePrices() {
           {adding ? 'Tutup' : 'Tambah'}
         </Button>
       </div>
+
+      <TeamWorksheetBackups saving={settingsSaving || !settingsReady || settingsError} />
+      <p role="status" className={`mt-3 text-xs ${settingsError || settings.isError ? 'text-destructive' : 'text-muted-foreground'}`}>
+        {settingsError || settings.isError ? 'Pengali belum tersimpan. Periksa sambungan dan coba lagi.' : settingsSaving ? 'Menyimpan pengali…' : settingsReady ? 'Pengali tersimpan otomatis' : 'Memuat pengali…'}
+        {(settingsError || settings.isError) && <Button variant="ghost" size="sm" onClick={() => { setRetrySettings(value => value + 1); settings.refetch(); }}>Coba lagi</Button>}
+      </p>
 
       {!query.isLoading && rows.length > 0 && (
         <div className="mt-4 space-y-4 border-y border-border py-4">

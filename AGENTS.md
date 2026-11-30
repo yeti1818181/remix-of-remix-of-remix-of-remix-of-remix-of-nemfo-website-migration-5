@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Worksheet backups use database statement triggers and a bounded snapshot ring; manager-only authenticated functions download validated portable files and restore by atomic upsert, while worksheet multipliers persist in shared settings; why: all write paths are covered, internal data stays private, and remix recovery never deletes newer items.
 - Client packages persist a selling-total snapshot and facility text, computed server-side from selected team rows; public code lookup returns only client-facing fields through a restricted database function; why: markup and vendor prices must remain internal and quotes must not drift after edits.
 - Team base-price simulations and saved quotes share browser-safe row-aware math for participant, crew-day, bus-day, and MC-formation quantities; why: buses, MC and tour leaders must never inherit participant multipliers, and saved client totals must match the worksheet.
 - Package-wide room allocation derives participant totals through a shared tested helper and is separate from hotel offer notes; why: general travel dates must not overwrite an individual hotel's availability.

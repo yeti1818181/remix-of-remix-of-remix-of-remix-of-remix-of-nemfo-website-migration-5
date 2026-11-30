@@ -1498,6 +1498,45 @@ export type Database = {
           },
         ]
       }
+      team_worksheet_backups: {
+        Row: {
+          created_at: string
+          id: string
+          payload: Json
+          reason: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          payload: Json
+          reason: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          payload?: Json
+          reason?: string
+        }
+        Relationships: []
+      }
+      team_worksheet_settings: {
+        Row: {
+          data: Json
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          data?: Json
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       transportasi: {
         Row: {
           active: boolean | null
@@ -1731,6 +1770,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      capture_team_worksheet_backup: {
+        Args: { reason_text: string }
+        Returns: string
+      }
+      create_team_worksheet_backup: { Args: never; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1751,6 +1795,10 @@ export type Database = {
           pax: number
           total: number
         }[]
+      }
+      restore_team_worksheet_backup: {
+        Args: { document: Json }
+        Returns: undefined
       }
     }
     Enums: {

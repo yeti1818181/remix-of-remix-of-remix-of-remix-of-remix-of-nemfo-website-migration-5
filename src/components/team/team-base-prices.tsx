@@ -459,7 +459,7 @@ export default function TeamBasePrices() {
 
       {!query.isLoading && !query.isError && rows.length > 0 && (
         <div role="tablist" aria-label="Pilihan hotel" className="mt-4 flex flex-wrap gap-2">
-          {([['sabda', 'Sabda Alam'], ['dariza', 'Danau Dariza'], ['cahaya', 'Cahaya Villa']] as const).map(([key, label]) => (
+          {([['sabda', 'Sabda Alam · 16–18 Des'], ['dariza', 'Danau Dariza · 17–19 Des'], ['cahaya', 'Cahaya Villa · 20–22 Des']] as const).map(([key, label]) => (
             <button key={key} type="button" role="tab" aria-selected={hotelTab === key} onClick={() => setHotelTab(key)}
               className={`rounded-full border px-4 py-1.5 text-sm font-semibold ${hotelTab === key ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-muted-foreground'}`}>
               {label}

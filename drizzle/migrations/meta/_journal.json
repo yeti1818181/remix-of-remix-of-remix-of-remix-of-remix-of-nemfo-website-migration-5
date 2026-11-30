@@ -1,20 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1796029507748,
-      "tag": "0000_team_worksheet_backups",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1796029711945,
-      "tag": "0001_worksheet_restore_match_existing_prices",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }

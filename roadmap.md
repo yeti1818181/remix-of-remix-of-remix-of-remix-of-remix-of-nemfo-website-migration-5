@@ -37,4 +37,4 @@ Migrasi dari GitHub (yuhiiii1212/…nemfo-website-migration-5) ke proyek ini.
 - [ ] Publikasi dan pemindahan domain
 
 - [ ] Tambahkan cadangan otomatis harga dasar, paket tersimpan, dan pengali lembar kerja; unduh dan pulihkan lintas remix, dengan validasi dan akses pengelola.
-- [ ] Periksa dan pulihkan data perhitungan GitHub yang hilang di lembar kerja tanpa menimpa perubahan pengguna.
+- [x] Periksa dan pulihkan data perhitungan GitHub yang hilang di lembar kerja tanpa menimpa perubahan pengguna.

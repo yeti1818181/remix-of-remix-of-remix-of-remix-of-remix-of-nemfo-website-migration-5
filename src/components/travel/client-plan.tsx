@@ -226,7 +226,7 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
         {summaryLines.map(item => <li key={item} className="tp-sum-row flex min-w-0 gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><span className="min-w-0">{item}</span></li>)}
         {Array.from({ length: summaryRows - summaryLines.length }).map((_, i) => <li key={`spacer-${i}`} aria-hidden className="tp-sum-row" />)}
       </ul>
-      <p className="mt-3 text-xs font-medium leading-5 text-primary">Bonus: website dokumentasi & live report hari yang sama.</p>
+      <OfferBonuses plan={plan} />
       <details className="mt-4 border-t border-border pt-3">
       <summary className="cursor-pointer text-sm font-bold text-foreground">Lihat fasilitas lengkap & pengecualian</summary>
       <h4 className="mt-4 text-xs font-bold uppercase tracking-wide text-primary">Sudah termasuk</h4>
@@ -234,7 +234,6 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
         <li className="flex gap-2"><Bus className="mt-0.5 size-4 shrink-0 text-primary" /><div><p className="font-semibold">{contents.bus ? contents.bus.name : "Transport diatur klien"}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">{contents.bus ? `${contents.bus.buses} bus × ${contents.bus.capacity} kursi · ${contents.bus.days} hari. Termasuk BBM, tol, parkir, dan driver.` : "Bus tidak termasuk harga Paket Hemat."}</p></div></li>
         {contents.included.map(line => <li key={line.item} className="flex gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><div><p className="font-semibold">{line.item}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">{line.qty} {line.unit} · {line.detail}</p></div></li>)}
       </ul>
-      {plan.bonus?.length ? <div className="mt-5 border-t border-border pt-4"><h4 className="text-xs font-bold uppercase tracking-wide text-primary">Bonus Nempo</h4><ul className="mt-3 space-y-2 text-sm">{plan.bonus.map(b => <li key={b.id} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /><span>{b.title}</span></li>)}</ul><p className="mt-2 text-xs leading-5 text-muted-foreground">Lingkup hasil dan jadwal terbit dikonfirmasi sebelum hari-H; bonus tidak menggantikan layanan foto / video yang tercantum dalam paket.</p></div> : null}
       {contents.excluded.length ? <div className="mt-5 border-t border-border pt-4"><h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Belum termasuk</h4><ul className="mt-3 space-y-2 text-sm text-muted-foreground">{contents.excluded.map(line => <li key={line.item} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0" /><span>{line.item}</span></li>)}</ul></div> : null}
       </details>
       <p className="mt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta. Harga final menunggu konfirmasi vendor dan lingkup acara.</p>
@@ -244,14 +243,8 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
 
 function HotelOptionCard({ plan, option }: { plan: TravelPlan; option: ClientPackageOption }) {
   const perPax = Math.round(option.total / Math.max(1, plan.pax));
-  const summary = [
-    `Penginapan ${option.label}${option.dates ? ` (${option.dates})` : ""}`,
-    "3 Big Bus non-legrest selama 3 hari",
-    "Rafting, Jeep Gunung Guntur & Fun Game",
-    "Gala Dinner: Dekorasi Simpel, MC & 1 pilihan hiburan",
-    "Dokumentasi kegiatan & 6 Tour Leader (3 hari)",
-  ];
-  return <article aria-label={option.label} className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card">
+  const summary = option.facilities.slice(0, 5);
+  return <article aria-label={option.label} className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-card">
     <div className="shrink-0 border-b border-border p-5 sm:p-6">
       <p className="min-w-0 text-lg font-semibold tracking-tight">{option.label}</p>
       {option.dates && <p className="mt-1 text-xs opacity-80">{option.dates}</p>}
@@ -262,24 +255,39 @@ function HotelOptionCard({ plan, option }: { plan: TravelPlan; option: ClientPac
     <div className="flex flex-1 flex-col p-4 sm:p-5">
       <h4 className="text-xs font-bold uppercase tracking-wide text-primary">Ringkasan fasilitas</h4>
       <ul className="mt-3 space-y-2 text-sm leading-5">
-        {summary.map((item) => <li key={item} className="flex min-w-0 gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><span className="min-w-0">{item}</span></li>)}
+        {summary.map((item) => <li key={item} className="flex min-w-0 gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><span className="min-w-0 break-words">{item}</span></li>)}
       </ul>
-      <p className="mt-3 text-xs font-medium leading-5 text-primary">Bonus: website dokumentasi & live report hari yang sama.</p>
+      <OfferBonuses plan={plan} />
       <details className="mt-4 border-t border-border pt-3">
-        <summary className="cursor-pointer text-sm font-bold text-foreground">Lihat fasilitas lengkap & bonus</summary>
+        <summary className="cursor-pointer text-sm font-bold text-foreground">Lihat fasilitas lengkap</summary>
         <h4 className="mt-4 text-xs font-bold uppercase tracking-wide text-primary">Sudah termasuk</h4>
         <ul className="mt-3 space-y-2 text-sm leading-5">
           {option.facilities.map((f, i) => <li key={i} className="flex min-w-0 gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><span className="min-w-0 break-words">{f}</span></li>)}
         </ul>
-        {plan.bonus?.length ? <div className="mt-5 border-t border-border pt-4">
-          <h4 className="text-xs font-bold uppercase tracking-wide text-primary">Bonus Nempo</h4>
-          <ul className="mt-3 space-y-2 text-sm">{plan.bonus.map((b) => <li key={b.id} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /><span>{b.title}</span></li>)}</ul>
-          <p className="mt-2 text-xs leading-5 text-muted-foreground">Lingkup hasil dan jadwal terbit dikonfirmasi sebelum hari-H; bonus tidak menggantikan layanan foto / video yang tercantum dalam paket.</p>
-        </div> : null}
       </details>
       <p className="mt-auto pt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta. Harga final menunggu konfirmasi vendor dan lingkup acara.</p>
     </div>
   </article>;
+}
+
+function OfferBonuses({ plan }: { plan: TravelPlan }) {
+  if (!plan.bonus?.length) return null;
+  return <div className="mt-5 border-t border-border pt-4">
+    <h4 className="text-xs font-bold uppercase tracking-wide text-primary">Bonus Nempo</h4>
+    <ul className="mt-3 space-y-4">
+      {plan.bonus.map((bonus) => {
+        const Icon = BONUS_ICONS[bonus.id] ?? Camera;
+        return <li key={bonus.id} className="flex min-w-0 gap-3">
+          <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
+          <div className="min-w-0 break-words">
+            <p className="text-sm font-semibold leading-5">{bonus.title}</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">{bonus.description}</p>
+          </div>
+        </li>;
+      })}
+    </ul>
+    <p className="mt-3 text-xs leading-5 text-muted-foreground">Lingkup hasil dan jadwal terbit dikonfirmasi sebelum hari-H. Bonus tidak menggantikan layanan foto atau video dalam paket.</p>
+  </div>;
 }
 
 function PaymentSection({ plan }: { plan: TravelPlan }) {

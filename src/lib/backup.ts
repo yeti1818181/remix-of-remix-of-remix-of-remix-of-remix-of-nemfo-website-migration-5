@@ -38,14 +38,15 @@ export const BACKUP_TABLES = [
   "team_certificates",
   "team_base_prices",
   "team_client_packages",
+  "team_worksheet_settings",
   "transportasi",
   "vouchers",
   "wisata",
   "yearbook_photo_submissions",
 ] as const satisfies readonly TableName[];
 
-// Authentication identities and access grants are deliberately never exported.
-type MissingTables = Exclude<keyof Tables, (typeof BACKUP_TABLES)[number] | "user_roles" | "admin_allowlist" | "profiles" | "team_members" | "team_access_roles">;
+// Authentication grants and recursive worksheet snapshot history are deliberately never exported.
+type MissingTables = Exclude<keyof Tables, (typeof BACKUP_TABLES)[number] | "user_roles" | "admin_allowlist" | "profiles" | "team_members" | "team_access_roles" | "team_worksheet_backups">;
 // Compile-time guard: errors when a database table is missing from BACKUP_TABLES.
 const _allTablesCovered: [MissingTables] extends [never] ? true : MissingTables = true;
 void _allTablesCovered;

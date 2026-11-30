@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { applyMarkup, basePriceRowSubtotal, busCount, isPerBusPerDayUnit, isMcItem, isPerPersonPerDayUnit, isPerPaxUnit, mcPeople, type BusCount, type CrewCount, type McCount } from './team-workspace';
 
 export type PackageSourceRow = { id: string; category: string; item: string; details: string; price: number | null; unit: string };
-export type ClientPackage = { id: string; name: string; client: string; pax: number; total: number; facilities: string[] };
+export type ClientPackage = { id: string; name: string; client: string; pax: number; total: number; facilities: string[]; options?: ClientPackageOption[] };
+export type ClientPackageOption = { label: string; dates: string; total: number; facilities: string[] };
 export const packageInputSchema = z.object({
   name: z.string().trim().min(1).max(120), client: z.string().trim().min(1).max(120),
   code: z.string().trim().min(8).max(40), pax: z.number().int().min(1).max(2000),
@@ -12,6 +13,11 @@ export const packageInputSchema = z.object({
   bus: z.object({ buses: z.number().int().min(1).max(200), days: z.number().int().min(1).max(60) }).optional(),
   selectedIds: z.array(z.string().uuid()).min(1).max(200),
   facilities: z.array(z.string().trim().min(1).max(2000)).min(1).max(200),
+  options: z.array(z.object({
+    label: z.string().trim().min(1).max(120), dates: z.string().trim().max(120),
+    selectedIds: z.array(z.string().uuid()).min(1).max(200),
+    facilities: z.array(z.string().trim().min(1).max(2000)).min(1).max(200),
+  })).max(3).optional(),
 });
 
 export function packageFacilities(rows: PackageSourceRow[], pax: number, crew: CrewCount, mc: McCount, bus?: BusCount) {

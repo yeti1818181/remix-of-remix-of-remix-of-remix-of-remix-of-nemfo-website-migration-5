@@ -1170,6 +1170,7 @@ export type Database = {
           facilities: Json
           id: string
           name: string
+          options: Json
           pax: number
           total: number
         }
@@ -1181,6 +1182,7 @@ export type Database = {
           facilities?: Json
           id?: string
           name: string
+          options?: Json
           pax: number
           total: number
         }
@@ -1192,6 +1194,7 @@ export type Database = {
           facilities?: Json
           id?: string
           name?: string
+          options?: Json
           pax?: number
           total?: number
         }
@@ -1792,6 +1795,7 @@ export type Database = {
           facilities: Json
           id: string
           name: string
+          options: Json
           pax: number
           total: number
         }[]

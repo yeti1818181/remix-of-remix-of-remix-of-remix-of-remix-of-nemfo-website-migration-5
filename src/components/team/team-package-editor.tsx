@@ -8,7 +8,10 @@ import { packageFacilities, packageInputSchema, packageSellingTotal, type Packag
 import { saveClientPackage } from '@/lib/client-package.functions';
 import { teamCurrency, type BusCount, type CrewCount, type McCount } from '@/lib/team-workspace';
 
-export default function TeamPackageEditor({ rows, pax, crew, mc, markup, bus }: { rows: PackageSourceRow[]; pax: number; crew: CrewCount; mc: McCount; markup: number; bus: BusCount }) {
+export type HotelOptionSource = { label: string; dates: string; rows: PackageSourceRow[] };
+export default function TeamPackageEditor({ rows, pax, crew, mc, markup, bus, hotelOptions = [] }: { rows: PackageSourceRow[]; pax: number; crew: CrewCount; mc: McCount; markup: number; bus: BusCount; hotelOptions?: HotelOptionSource[] }) {
+  const [asOptions, setAsOptions] = useState(true);
+  const usableOptions = hotelOptions.filter(o => o.rows.length > 0);
   const [name, setName] = useState('');
   const [client, setClient] = useState('');
   const [code, setCode] = useState('');
@@ -30,7 +33,7 @@ export default function TeamPackageEditor({ rows, pax, crew, mc, markup, bus }: 
   try { total = packageSellingTotal(rows, pax, crew, mc, markup, bus); } catch (error) { warning = error instanceof Error ? error.message : 'Periksa layanan terpilih.'; }
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    const input = packageInputSchema.safeParse({ name, client, code, pax, crew, mc, bus, markup, selectedIds: rows.map(row => row.id), facilities: (facilitiesText ?? generated).split('\n').map(line => line.trim()).filter(Boolean) });
+    const input = packageInputSchema.safeParse({ name, client, code, pax, crew, mc, bus, markup, selectedIds: rows.map(row => row.id), facilities: (facilitiesText ?? generated).split('\n').map(line => line.trim()).filter(Boolean), ...(asOptions && usableOptions.length ? { options: usableOptions.map(o => ({ label: o.label, dates: o.dates, selectedIds: o.rows.map(r => r.id), facilities: packageFacilities(o.rows, pax, crew, mc, bus) })) } : {}) });
     if (!input.success) return notify('Lengkapi nama paket, nama klien, fasilitas, dan kode akses minimal 8 karakter.', true);
     setBusy(true);
     setFeedback('');
@@ -53,6 +56,15 @@ export default function TeamPackageEditor({ rows, pax, crew, mc, markup, bus }: 
       </div>
       <label className="grid gap-1.5 text-sm font-semibold">Layanan & fasilitas termasuk<textarea rows={8} required value={facilitiesText ?? generated} onChange={e => setFacilitiesText(e.target.value)} className="min-w-0 rounded-md border border-input bg-background p-3 text-base font-normal leading-6" /></label>
       <div><Button type="button" variant="outline" size="sm" onClick={() => setFacilitiesText(null)}>Susun dari layanan terpilih</Button></div>
+      {usableOptions.length > 0 && <div className="grid gap-3">
+        <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-4" checked={asOptions} onChange={e => setAsOptions(e.target.checked)} />Tampilkan ke klien sebagai {usableOptions.length} pilihan hotel</label>
+        {asOptions && <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {usableOptions.map(o => { let t: number | null = null; try { t = packageSellingTotal(o.rows, pax, crew, mc, markup, bus); } catch { t = null; } return <div key={o.label} className="min-w-0 rounded-lg border border-border bg-card p-3 text-sm">
+            <p className="font-semibold">{o.label}</p><p className="text-muted-foreground">{o.dates}</p>
+            <p className="mt-1 break-words font-semibold text-primary">{t === null ? 'Belum lengkap' : teamCurrency(t)}</p>
+          </div>; })}
+        </div>}
+      </div>}
       <div className="grid items-end gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-semibold">Kode akses klien<input required minLength={8} maxLength={40} autoComplete="off" value={code} onChange={e => setCode(e.target.value)} className="team-input" /></label>
         <div className="min-w-0"><p className="text-sm text-muted-foreground">Total harga jual paket</p><p className="mt-1 break-words text-2xl font-semibold text-primary">{total === null ? 'Belum lengkap' : teamCurrency(total)}</p></div>

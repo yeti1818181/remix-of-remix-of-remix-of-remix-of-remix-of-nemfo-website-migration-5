@@ -23,7 +23,7 @@ export const openTravelPlan = createServerFn({ method: "POST" })
     const { data: packages, error } = await client.rpc('open_team_client_package', { code: data.code.trim() });
     if (error) throw new Error('Paket belum dapat dibuka.');
     const saved = packages?.[0];
-    const clientPackage: ClientPackage | null = saved ? { id: saved.id, name: saved.name, client: saved.client, pax: saved.pax, total: Number(saved.total), facilities: saved.facilities } : null;
+    const clientPackage: ClientPackage | null = saved ? { id: saved.id, name: saved.name, client: saved.client, pax: saved.pax, total: Number(saved.total), facilities: saved.facilities, options: (saved.options ?? []) as ClientPackage['options'] } : null;
     if (!clientPackage) await new Promise(r => setTimeout(r, 500));
     return { plan: null, clientPackage };
   });

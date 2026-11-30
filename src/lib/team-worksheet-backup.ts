@@ -17,6 +17,7 @@ const priceSchema = z.object({
 const packageSchema = z.object({
   id: z.string().uuid(), name: text, client: text, pax: z.number().int().positive(), total: z.number().finite().nonnegative(),
   facilities: z.array(text).max(10000), access_hash: z.string().regex(/^[a-f0-9]{64}$/), active: z.boolean(), created_at: timestamp,
+  options: z.array(z.object({ label: text, dates: text, total: z.number().finite().nonnegative(), facilities: z.array(text).max(200) }).strict()).max(3).optional(),
 }).strict();
 export const worksheetBackupSchema = z.object({
   format: z.literal('nempo-team-worksheet'), version: z.literal(1), createdAt: timestamp,

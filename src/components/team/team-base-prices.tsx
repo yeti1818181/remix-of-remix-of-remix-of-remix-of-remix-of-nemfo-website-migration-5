@@ -650,7 +650,10 @@ export default function TeamBasePrices() {
           </table>
         </div>
       )}
-      {!query.isLoading && !query.isError && rows.length > 0 && <TeamPackageEditor rows={tabRows.filter(row => activeSet.has(row.id))} pax={pax} crew={crew} mc={mc} bus={bus} markup={markupPercent} />}
+      {!query.isLoading && !query.isError && rows.length > 0 && <TeamPackageEditor hotelOptions={(['sabda', 'dariza', 'cahaya'] as const).map((key) => {
+        const others = Object.entries(hotelNames).filter(([k]) => k !== key).map(([, n]) => n);
+        return { label: { sabda: 'Sabda Alam', dariza: 'Danau Dariza', cahaya: 'Cahaya Villa' }[key], dates: { sabda: '16–18 Desember 2026', dariza: '17–19 Desember 2026', cahaya: '20–22 Desember 2026' }[key], rows: rows.filter((r) => activeSet.has(r.id) && r.price !== null && !others.some((n) => `${r.category} ${r.details ?? ''}`.toLowerCase().includes(n))) };
+      }).filter((o) => o.rows.some((r) => r.category.toLowerCase().includes(o.label.toLowerCase())))} rows={tabRows.filter(row => activeSet.has(row.id))} pax={pax} crew={crew} mc={mc} bus={bus} markup={markupPercent} />}
     </section>
   );
 }
